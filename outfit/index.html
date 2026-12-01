@@ -113,6 +113,15 @@
   .feature .meta{margin:8px 0 0;font-size:11.5px;letter-spacing:.02em;opacity:.86}
   .feature .desc{margin:9px 0 0;font-size:13px;line-height:1.6;opacity:.92;max-width:34em}
 
+  /* ---------- external trend links ---------- */
+  .ext-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .ext-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;font-size:11.5px;font-weight:700;text-decoration:none;transition:transform .12s ease,opacity .15s ease}
+  .ext-btn:active{transform:scale(.97)}
+  .ext-btn.pin{background:rgba(255,255,255,.92);color:#141312}
+  .ext-btn.pin-light{background:#f3ede3;color:#141312;border:1px solid var(--line)}
+  .ext-btn.musinsa{background:rgba(20,19,18,.78);color:#fdfaf3;border:1px solid rgba(253,250,243,.28)}
+  .ext-btn.musinsa-light{background:#141312;color:#fdfaf3}
+
   /* ---------- row picks ---------- */
   .rows{display:flex;flex-direction:column;gap:12px;margin-top:12px}
   .rowcard{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 6px 20px -18px rgba(40,34,22,.5)}
@@ -228,7 +237,7 @@
 
   var LOOKS = [
     {
-      id:"puffer", img:"images/winter-puffer.jpg",
+      id:"puffer", pinQuery:"겨울 숏패딩 와이드데님 여자 코디",  img:"images/winter-puffer.jpg",
       title:"숏패딩 + 와이드 데님",
       mood:"한파 · 주말",
       band:[-12,4],
@@ -236,7 +245,7 @@
       items:["크롭 숏패딩","하이넥 니트","와이드 데님","청키 스니커즈"]
     },
     {
-      id:"longcoat", img:"images/winter-longcoat.jpg",
+      id:"longcoat", pinQuery:"겨울 롱코트 머플러 여자 출근룩",  img:"images/winter-longcoat.jpg",
       title:"오버핏 롱코트 + 머플러",
       mood:"겨울 출근룩",
       band:[0,9],
@@ -244,7 +253,7 @@
       items:["오버핏 캐멀 롱코트","아이보리 터틀넥","울 머플러","와이드 슬랙스 · 로퍼"]
     },
     {
-      id:"tweed", img:"images/tweed-jacket.jpg",
+      id:"tweed", pinQuery:"크롭 트위드 자켓 슬랙스 여자 코디",  img:"images/tweed-jacket.jpg",
       title:"크롭 트위드 자켓 + 슬랙스",
       mood:"출근 · 하객룩",
       band:[7,15],
@@ -252,7 +261,7 @@
       items:["크롭 트위드 자켓","화이트 셔츠","하이웨이스트 슬랙스","슬링백 힐"]
     },
     {
-      id:"shirtknit", img:"images/shirt-knit.jpg",
+      id:"shirtknit", pinQuery:"셔츠 니트 베스트 여자 데일리룩",  img:"images/shirt-knit.jpg",
       title:"셔츠 + 니트 베스트",
       mood:"레이어드 데일리",
       band:[11,19], layers:true,
@@ -260,7 +269,7 @@
       items:["옥스퍼드 셔츠","V넥 니트 베스트","베이지 와이드 팬츠","더비 슈즈"]
     },
     {
-      id:"rain", img:"images/rain-trench.jpg",
+      id:"rain", pinQuery:"비 오는 날 트렌치코트 첼시부츠 여자 코디",  img:"images/rain-trench.jpg",
       title:"트렌치 + 첼시부츠",
       mood:"비 오는 날",
       band:[7,18], rain:true,
@@ -268,7 +277,7 @@
       items:["발목 트렌치 코트","그레이 크루넥 니트","스트레이트 데님","레더 첼시부츠"]
     },
     {
-      id:"cardigan", img:"images/spring-cardigan.jpg",
+      id:"cardigan", pinQuery:"가디건 새틴 스커트 여자 데일리룩",  img:"images/spring-cardigan.jpg",
       title:"가벼운 가디건 + 새틴 스커트",
       mood:"주말 · 데이트",
       band:[17,24], layers:true,
@@ -276,7 +285,7 @@
       items:["오트밀 가디건","리브 니트","새틴 미디 스커트","로우 스니커즈"]
     },
     {
-      id:"linen", img:"images/summer-linen.jpg",
+      id:"linen", pinQuery:"여름 린넨 셔츠 여자 데일리룩",  img:"images/summer-linen.jpg",
       title:"린넨 셔츠 + 린넨 쇼츠",
       mood:"여름 · 휴가",
       band:[24,40],
@@ -456,6 +465,10 @@
       +     '<h3 class="serif">' + look.title + '</h3>'
       +     '<p class="meta">' + look.mood + ' · 추천 기온 ' + bandLabel(look) + '</p>'
       +     '<p class="desc">' + look.desc + '</p>'
+      +     '<div class="ext-links">'
+      +       '<a class="ext-btn pin" href="https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(look.pinQuery) + '" target="_blank" rel="noopener noreferrer">핀터레스트 실제 코디 ↗</a>'
+      +       '<a class="ext-btn musinsa" href="https://www.musinsa.com/snap/main/recommend" target="_blank" rel="noopener noreferrer">무신사 스냅 ↗</a>'
+      +     '</div>'
       +   '</div>'
       + '</article>';
   }
@@ -470,6 +483,10 @@
       +     '<h3>' + look.title + '</h3>'
       +     '<p>' + look.desc + '</p>'
       +     '<div class="tags">' + tags + '</div>'
+      +     '<div class="ext-links">'
+      +       '<a class="ext-btn pin-light" href="https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(look.pinQuery) + '" target="_blank" rel="noopener noreferrer">핀터레스트 ↗</a>'
+      +       '<a class="ext-btn musinsa-light" href="https://www.musinsa.com/snap/main/recommend" target="_blank" rel="noopener noreferrer">무신사 스냅 ↗</a>'
+      +     '</div>'
       +   '</div>'
       + '</article>';
   }
