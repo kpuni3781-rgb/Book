@@ -286,6 +286,7 @@
   ];
 
   var state = { data:null, tab:"today", fallback:false, note:"", updatedAt:null };
+  var forceOnce = /[?&]fallback=1/.test(location.search);
 
   var $ = function(id){ return document.getElementById(id); };
   var WD = ["일","월","화","수","목","금","토"];
@@ -300,19 +301,25 @@
 
   function fallbackData(){
     var days = [], now = new Date();
-    for (var i=0;i<3;i++){ var d = new Date(now.getTime()); d.setDate(now.getDate()+i); days.push(isoLocal(d)); }
+    var norm = { 1:[-6,2], 2:[-4,5], 3:[1,11], 4:[7,18], 5:[13,23], 6:[18,27],
+                 7:[22,29], 8:[22,30], 9:[17,26], 10:[10,20], 11:[3,12], 12:[-3,5] };
+    var tmin = [], tmax = [], prob = [], code = [];
+    for (var i=0;i<3;i++){
+      var d = new Date(now.getTime()); d.setDate(now.getDate()+i);
+      days.push(isoLocal(d));
+      var m = norm[d.getMonth()+1];
+      tmin.push(m[0]); tmax.push(m[1]); prob.push(30); code.push(3);
+    }
     return {
-      daily:{ time:days,
-        temperature_2m_max:[6,5,4],
-        temperature_2m_min:[-2,-3,-4],
-        precipitation_probability_max:[20,30,40],
-        weathercode:[3,3,71] },
-      current:{ temperature_2m:2.5, apparent_temperature:-0.5, weathercode:3 }
+      daily:{ time:days, temperature_2m_max:tmax, temperature_2m_min:tmin,
+        precipitation_probability_max:prob, weathercode:code },
+      current:{ temperature_2m:(tmax[0]+tmin[0])/2, apparent_temperature:(tmax[0]+tmin[0])/2 - 2, weathercode:3 }
     };
   }
 
   function load(){
     $("stamp").textContent = "불러오는 중…";
+    if (forceOnce){ forceOnce = false; useFallback("테스트 모드예요."); return; }
     fetch(API, { cache:"no-store" }).then(function(r){
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -321,12 +328,16 @@
       state.data = j; state.fallback = false; state.note = "";
       state.updatedAt = new Date(); render();
     }).catch(function(e){
-      state.data = fallbackData(); state.fallback = true;
-      state.note = "지금 실시간 예보를 못 받아 와서 기본 겨울값으로 보여드려요. 잠시 뒤 다시 불러와 주세요.";
-      state.updatedAt = new Date();
       console.warn("weather fallback:", e && e.message);
-      render();
+      useFallback("지금 실시간 예보를 못 받아 와서 이맘때 평년값으로 보여드려요.");
     });
+  }
+
+  function useFallback(msg){
+    state.data = fallbackData(); state.fallback = true;
+    state.note = msg + " 잠시 뒤 다시 불러와 주세요.";
+    state.updatedAt = new Date();
+    render();
   }
 
   function dayAt(i){
