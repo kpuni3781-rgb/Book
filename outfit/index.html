@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="오늘 뭐 입지">
-<meta name="description" content="오늘·내일 실시간 날씨에 맞춘 한국 트렌드 코디 추천 룩북">
+<meta name="description" content="오늘·내일 실시간 날씨에 맞춘 한국 트렌드 코디 추천 룩북 20선 — 평일·주말, 날짜마다 자동으로 달라지는 추천">
 <title>오늘 뭐 입지 · 날씨 맞춤 코디</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A5%3C/text%3E%3C/svg%3E">
 <style>
@@ -103,6 +103,16 @@
   .sec-en{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--clay);font-weight:700}
   .sec-head h2{margin:0;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
 
+  /* ---------- pick bar (reshuffle) ---------- */
+  .pickbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 11px}
+  .pickbar .hint{font-size:11px;color:var(--muted);letter-spacing:-.01em;line-height:1.35}
+  .reshuffle{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+    padding:7px 11px;border-radius:999px;border:1px solid #cfd9d1;background:#eef2ee;
+    color:var(--forest);font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+    transition:transform .12s ease,background .18s ease}
+  .reshuffle:active{transform:scale(.96);background:#e3ebe5}
+  .reshuffle span{font-size:13px;line-height:1}
+
   /* ---------- feature pick ---------- */
   .feature{position:relative;border-radius:22px;overflow:hidden;background:#ded7c9;box-shadow:var(--shadow)}
   .feature img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 32%}
@@ -142,11 +152,13 @@
   .gb .tempband{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);font-weight:700;font-variant-numeric:tabular-nums}
   .gb h3{margin:4px 0 0;font-size:13.5px;line-height:1.32;letter-spacing:-.02em;font-weight:600}
   .gb p{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+  .count{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 
   /* ---------- note / footer ---------- */
   .guide{margin:26px 20px 0;padding:16px 17px;border-radius:16px;background:var(--forest);color:#eef2ec}
   .guide h3{margin:0 0 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c7d6c9;font-weight:700}
   .guide p{margin:0;font-size:13px;line-height:1.62;opacity:.94}
+  .guide p + p{margin-top:8px}
   footer{margin:26px 20px 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.7}
   footer button{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 
@@ -188,12 +200,16 @@
       <span class="sec-en">PICKS</span>
       <h2 id="pickTitle">오늘의 추천 코디</h2>
     </div>
+    <div class="pickbar">
+      <span class="hint" id="pickHint">평일엔 출근룩 · 주말엔 데이트룩 우선</span>
+      <button class="reshuffle" id="reshuffle" type="button" aria-label="다른 코디 조합 보기"><span aria-hidden="true">↻</span>다른 코디 조합</button>
+    </div>
     <div id="picks"><div class="skel"></div></div>
   </section>
 
   <section class="sec">
     <div class="sec-head">
-      <span class="sec-en">LOOKBOOK</span>
+      <span class="sec-en">LOOKBOOK <span class="count" id="totalCount"></span></span>
       <h2>다른 기온대 코디</h2>
     </div>
     <div class="grid" id="others"></div>
@@ -202,6 +218,7 @@
   <section class="guide">
     <h3>How to use</h3>
     <p>기온은 거리·바람에 따라 다르게 느껴져요. 최저 기온에 맞춰 겉옷을 고르고, 최고 기온에 맞춰 안쪽 레이어를 조절하면 하루가 편해요. 비 확률 40%가 넘으면 신발부터 방수로 바꾸는 게 좋아요.</p>
+    <p>평일엔 출근룩에, 주말엔 데이트·나들이룩에 가점을 줘서 골라요. 날짜마다 시드가 바뀌기 때문에 같은 날씨라도 추천이 매일 달라지고, 마음에 안 들면 위의 <b>다른 코디 조합</b>을 눌러 한 번 더 돌릴 수 있어요.</p>
   </section>
 
   <footer>
@@ -235,17 +252,53 @@
     95:["⛈️","뇌우"], 96:["⛈️","뇌우·우박"], 99:["⛈️","뇌우·우박"]
   };
 
+  /* dayType: "work" 평일 출근 / "weekend" 주말·데이트 / "any" 공통 */
   var LOOKS = [
+    /* ---------- 영하 · 한파 (≤4°C) ---------- */
     {
-      id:"puffer", pinQuery:"겨울 숏패딩 와이드데님 여자 코디",  img:"images/winter-puffer.jpg",
+      id:"puffer", dayType:"any", pinQuery:"겨울 숏패딩 와이드데님 여자 코디",  img:"images/winter-puffer.jpg",
       title:"숏패딩 + 와이드 데님",
-      mood:"한파 · 주말",
+      mood:"한파 · 꾸안꾸",
       band:[-12,4],
       desc:"영하로 떨어지는 날의 정답. 광택 있는 크롭 숏패딩에 하이넥 니트, 밑단이 툭 떨어지는 와이드 데님과 청키 스니커즈로 무게 중심을 잡아요.",
       items:["크롭 숏패딩","하이넥 니트","와이드 데님","청키 스니커즈"]
     },
     {
-      id:"longcoat", pinQuery:"겨울 롱코트 머플러 여자 출근룩",  img:"images/winter-longcoat.jpg",
+      id:"longpadding", dayType:"work", pinQuery:"롱패딩 비니 어그부츠 여자 겨울 코디",  img:"images/longpadding.jpg",
+      title:"롱패딩 + 비니 + 어그부츠",
+      mood:"한파 · 출근",
+      band:[-14,3],
+      desc:"한파의 최종 병기. 무릎 아래로 떨어지는 롱패딩 안에 크림 니트를 두껍게, 목은 니트 넥워머로 막고 비니를 눌러 써요. 신발은 어그부츠로 발끝까지 보온.",
+      items:["롱패딩","비니 · 넥워머","크림 니트","어그부츠"]
+    },
+    {
+      id:"mustang", dayType:"weekend", pinQuery:"무스탕 코듀로이 팬츠 여자 겨울 코디",  img:"images/mustang.jpg",
+      title:"크롭 무스탕 + 코듀로이 팬츠",
+      mood:"한파 · 데이트",
+      band:[-10,5],
+      desc:"겨울 무스탕은 크롭 기장이 요즘 답. 시어링 카라가 얼굴을 감싸 주고, 같은 브라운 톤 코듀로이 팬츠로 통일감을 줘요. 가방은 작게, 부츠는 각지게.",
+      items:["크롭 무스탕","크림 터틀넥","코듀로이 와이드 팬츠","레더 앵클부츠"]
+    },
+    {
+      id:"sweatset", dayType:"any", pinQuery:"기모 스웨트셋업 롱패딩 꾸안꾸 여자 코디",  img:"images/sweatset.jpg",
+      title:"헤비 다운 + 기모 스웨트셋업",
+      mood:"한파 · 꾸안꾸",
+      band:[-14,4],
+      desc:"일부러 안 꾸민 듯한 꾸안꾸. 헤비 다운 안에 회색 기모 스웨트셋업을 그대로 입고 청키 스니커즈만 받쳐요. 편한데 사진은 잘 나오는 조합.",
+      items:["헤비 롱다운","기모 스웨트셋업","비니","청키 스니커즈"]
+    },
+    {
+      id:"hoodvest", dayType:"any", pinQuery:"니트 후드집업 패딩 베스트 여자 겨울 코디",  img:"images/hoodvest.jpg",
+      title:"니트 후드집업 + 패딩 베스트",
+      mood:"한파 · 캠퍼스",
+      band:[-8,6], layers:true,
+      desc:"울 니트 후드집업 위에 퀼팅 패딩 베스트를 얹는 레이어드. 실내에선 후드집업만, 밖에선 베스트까지. 오트밀·블랙 두 색만 쓰면 실패가 없어요.",
+      items:["울 니트 후드집업","패딩 베스트","아이보리 와이드 팬츠","청키 스니커즈"]
+    },
+
+    /* ---------- 쌀쌀한 겨울 (0~9°C) ---------- */
+    {
+      id:"longcoat", dayType:"work", pinQuery:"겨울 롱코트 머플러 여자 출근룩",  img:"images/winter-longcoat.jpg",
       title:"오버핏 롱코트 + 머플러",
       mood:"겨울 출근룩",
       band:[0,9],
@@ -253,7 +306,49 @@
       items:["오버핏 캐멀 롱코트","아이보리 터틀넥","울 머플러","와이드 슬랙스 · 로퍼"]
     },
     {
-      id:"tweed", pinQuery:"크롭 트위드 자켓 슬랙스 여자 코디",  img:"images/tweed-jacket.jpg",
+      id:"herringbone", dayType:"work", pinQuery:"헤링본 핸드메이드 코트 슬랙스 로퍼 출근룩",  img:"images/herringbone.jpg",
+      title:"헤링본 핸드메이드 코트",
+      mood:"출근 · 미팅",
+      band:[-1,9],
+      desc:"차콜 헤링본 핸드메이드 코트는 출근룩의 정석. 블랙 터틀넥과 톤을 맞추고 슬랙스·로퍼로 각을 세워요. 회의 있는 날 가장 믿음직한 한 벌.",
+      items:["차콜 헤링본 코트","블랙 터틀넥","울 슬랙스","레더 로퍼"]
+    },
+    {
+      id:"doublecoat", dayType:"weekend", pinQuery:"블랙 더블코트 니트 원피스 롱부츠 데이트룩",  img:"images/doublecoat.jpg",
+      title:"블랙 더블 코트 + 롱부츠",
+      mood:"연말 · 데이트",
+      band:[-2,8],
+      desc:"연말 약속엔 블랙 더블 코트. 안에 니트 원피스 하나만 받치고 롱부츠로 다리를 길게. 액세서리는 금빛 이어링 정도로만.",
+      items:["블랙 더블 코트","니트 원피스","롱부츠","골드 이어링"]
+    },
+    {
+      id:"halfcoat", dayType:"work", pinQuery:"하프 울코트 데님 스니커즈 여자 겨울 데일리룩",  img:"images/halfcoat.jpg",
+      title:"하프 울 코트 + 데님",
+      mood:"출근 · 데일리",
+      band:[0,10],
+      desc:"허리까지 오는 하프 코트는 데님과 가장 잘 어울려요. 크림 니트에 연청 스트레이트 데님, 흰 스니커즈면 출근도 주말도 한 번에.",
+      items:["하프 울 코트","크림 니트","연청 스트레이트 데님","화이트 스니커즈"]
+    },
+    {
+      id:"duffle", dayType:"weekend", pinQuery:"더플코트 플리츠 스커트 여자 겨울 코디",  img:"images/duffle.jpg",
+      title:"더플 코트 + 플리츠 스커트",
+      mood:"연말 · 나들이",
+      band:[-3,7],
+      desc:"떡볶이 코트라고 불리는 더플 코트에 플리츠 미디 스커트. 베레모와 로퍼까지 더하면 연말 나들이 룩이 완성돼요.",
+      items:["네이비 더플 코트","플리츠 미디 스커트","베레모","청키 로퍼"]
+    },
+    {
+      id:"quilting", dayType:"any", pinQuery:"퀼팅 자켓 플리스 레이어드 여자 코디",  img:"images/quilting.jpg",
+      title:"퀼팅 자켓 + 플리스 레이어드",
+      mood:"초겨울 · 캐주얼",
+      band:[1,11], layers:true,
+      desc:"올리브 퀼팅 자켓 안에 크림 플리스. 두 겹인데 부해 보이지 않는 조합이라 11월 말~12월 초에 딱이에요. 블랙 와이드 팬츠로 아래를 정리.",
+      items:["올리브 퀼팅 자켓","크림 플리스","블랙 와이드 팬츠","레더 더비"]
+    },
+
+    /* ---------- 일교차 · 환절기 (8~16°C) ---------- */
+    {
+      id:"tweed", dayType:"work", pinQuery:"크롭 트위드 자켓 슬랙스 여자 코디",  img:"images/tweed-jacket.jpg",
       title:"크롭 트위드 자켓 + 슬랙스",
       mood:"출근 · 하객룩",
       band:[7,15],
@@ -261,7 +356,7 @@
       items:["크롭 트위드 자켓","화이트 셔츠","하이웨이스트 슬랙스","슬링백 힐"]
     },
     {
-      id:"shirtknit", pinQuery:"셔츠 니트 베스트 여자 데일리룩",  img:"images/shirt-knit.jpg",
+      id:"shirtknit", dayType:"any", pinQuery:"셔츠 니트 베스트 여자 데일리룩",  img:"images/shirt-knit.jpg",
       title:"셔츠 + 니트 베스트",
       mood:"레이어드 데일리",
       band:[11,19], layers:true,
@@ -269,7 +364,33 @@
       items:["옥스퍼드 셔츠","V넥 니트 베스트","베이지 와이드 팬츠","더비 슈즈"]
     },
     {
-      id:"rain", pinQuery:"비 오는 날 트렌치코트 첼시부츠 여자 코디",  img:"images/rain-trench.jpg",
+      id:"suede", dayType:"weekend", pinQuery:"스웨이드 숏자켓 맥시스커트 여자 코디",  img:"images/suede.jpg",
+      title:"스웨이드 숏자켓 + 맥시 스커트",
+      mood:"환절기 · 데이트",
+      band:[7,16],
+      desc:"스웨이드 숏자켓에 블랙 맥시 스커트. 기장 대비로 다리가 길어 보이고, 앵클부츠로 마무리하면 봄까지 이어 입을 수 있어요.",
+      items:["탠 스웨이드 숏자켓","크림 니트","블랙 맥시 스커트","앵클부츠"]
+    },
+    {
+      id:"blazer", dayType:"work", pinQuery:"오버핏 블레이저 생지 데님 여자 코디",  img:"images/blazer.jpg",
+      title:"오버핏 블레이저 + 생지 데님",
+      mood:"출근 · 성수동",
+      band:[8,17],
+      desc:"오버핏 블레이저에 흰 티, 생지 스트레이트 데님. 힘을 뺀 출근룩이면서 성수동 카페에서도 어색하지 않은 조합이에요.",
+      items:["오버핏 울 블레이저","화이트 티","생지 스트레이트 데님","레더 로퍼"]
+    },
+    {
+      id:"hunting", dayType:"weekend", pinQuery:"헌팅자켓 바버 스트라이프 니트 여자 코디",  img:"images/hunting.jpg",
+      title:"헌팅 자켓 + 스트라이프 니트",
+      mood:"가을 · 주말",
+      band:[6,15], layers:true,
+      desc:"바버 헌팅 자켓에 네이비 스트라이프 니트, 베이지 치노. 가을 끝자락 주말 나들이에 가장 잘 어울리는 클래식이에요.",
+      items:["헌팅 · 바버 자켓","스트라이프 니트","베이지 치노","레더 부츠"]
+    },
+
+    /* ---------- 비 · 눈 ---------- */
+    {
+      id:"rain", dayType:"any", pinQuery:"비 오는 날 트렌치코트 첼시부츠 여자 코디",  img:"images/rain-trench.jpg",
       title:"트렌치 + 첼시부츠",
       mood:"비 오는 날",
       band:[7,18], rain:true,
@@ -277,7 +398,17 @@
       items:["발목 트렌치 코트","그레이 크루넥 니트","스트레이트 데님","레더 첼시부츠"]
     },
     {
-      id:"cardigan", pinQuery:"가디건 새틴 스커트 여자 데일리룩",  img:"images/spring-cardigan.jpg",
+      id:"rainjumper", dayType:"any", pinQuery:"발수 패딩 방수 레인부츠 비오는날 겨울 코디",  img:"images/rainjumper.jpg",
+      title:"발수 숏점퍼 + 방수 부츠",
+      mood:"비 · 눈 오는 날",
+      band:[2,14], rain:true,
+      desc:"비 오는 날은 발수 숏패딩이 정답. 후드를 쓰고 블랙 와이드 팬츠에 방수 부츠. 우산은 투명으로 골라 코디를 가리지 않게 해요.",
+      items:["발수 숏 패딩","블랙 와이드 팬츠","방수 부츠","투명 우산"]
+    },
+
+    /* ---------- 봄 · 여름 ---------- */
+    {
+      id:"cardigan", dayType:"weekend", pinQuery:"가디건 새틴 스커트 여자 데일리룩",  img:"images/spring-cardigan.jpg",
       title:"가벼운 가디건 + 새틴 스커트",
       mood:"주말 · 데이트",
       band:[17,24], layers:true,
@@ -285,7 +416,7 @@
       items:["오트밀 가디건","리브 니트","새틴 미디 스커트","로우 스니커즈"]
     },
     {
-      id:"linen", pinQuery:"여름 린넨 셔츠 여자 데일리룩",  img:"images/summer-linen.jpg",
+      id:"linen", dayType:"weekend", pinQuery:"여름 린넨 셔츠 여자 데일리룩",  img:"images/summer-linen.jpg",
       title:"린넨 셔츠 + 린넨 쇼츠",
       mood:"여름 · 휴가",
       band:[24,40],
@@ -294,7 +425,7 @@
     }
   ];
 
-  var state = { data:null, tab:"today", fallback:false, note:"", updatedAt:null };
+  var state = { data:null, tab:"today", fallback:false, note:"", updatedAt:null, offset:0 };
   var forceOnce = /[?&]fallback=1/.test(location.search);
 
   var $ = function(id){ return document.getElementById(id); };
@@ -307,6 +438,25 @@
   function fmtFull(s){ var d = parseDate(s); return d.getFullYear() + "년 " + (d.getMonth()+1) + "월 " + d.getDate() + "일 " + WD[d.getDay()] + "요일"; }
   function fmtShort(s){ var d = parseDate(s); return (d.getMonth()+1) + "/" + d.getDate(); }
   function fmtTag(s){ var d = parseDate(s); return (d.getMonth()+1) + "." + d.getDate() + " (" + WD[d.getDay()] + ")"; }
+
+  /* ---------- 결정론적 시드 해시 (날짜 + 오프셋) ---------- */
+  function hashSeed(str){
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i++){
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function rng(seed){
+    var t = seed >>> 0;
+    return function(){
+      t = (t + 0x6D2B79F5) >>> 0;
+      var r = Math.imul(t ^ (t >>> 15), 1 | t);
+      r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  }
 
   function fallbackData(){
     var days = [], now = new Date();
@@ -370,17 +520,80 @@
     return 0;
   }
 
-  function rank(day){
+  var RAIN_BONUS = -2.6, RAIN_PENALTY = 3.4;
+  var DAYTYPE_PENALTY = 2.0;   /* 반대 dayType 이면 붙는 감점 */
+  var JITTER = 1.65;           /* 날짜 시드로 흔드는 폭 */
+
+  function isWeekend(dateStr){
+    var d = parseDate(dateStr).getDay();
+    return d === 0 || d === 6;
+  }
+
+  function baseScore(look, day){
     var avg = (day.tmax + day.tmin) / 2;
     var range = day.tmax - day.tmin;
     var wet = day.precip >= 40;
-    return LOOKS.map(function(look, i){
-      var s = dist(look, avg);
-      if (look.rain) s += wet ? -3 : 3.6;
-      if (look.layers && range >= 8) s -= 0.7;
-      if (look.id === "puffer" && day.tmin <= -7) s -= 0.8;
-      return { look: look, score: s, i: i };
-    }).sort(function(a,b){ return a.score - b.score || a.i - b.i; });
+    var s = dist(look, avg);
+    if (look.rain) s += wet ? RAIN_BONUS : RAIN_PENALTY;
+    if (look.layers && range >= 8) s -= 0.7;
+    if (look.id === "puffer" && day.tmin <= -7) s -= 0.8;
+    return s;
+  }
+
+  /* 기온대 안쪽(오차 3° 이내)에서만 고르고, 후보가 부족하면 extra 만큼 넓혀 재시도 */
+  function orderedPool(day, extra){
+    var weekend = isWeekend(day.date);
+    var rand = rng(hashSeed(day.date + "#" + state.offset));
+    var rows = LOOKS.map(function(look){
+      return { look: look, base: baseScore(look, day), r: rand() };
+    });
+    var minBase = rows.reduce(function(m, r){ return Math.min(m, r.base); }, Infinity);
+
+    var pool = [], thr = 3 + (extra || 0);
+    while (pool.length < 3 && thr <= 34){
+      pool = rows.filter(function(r){ return r.base <= minBase + thr; });
+      if (pool.length >= 3) break;
+      thr += 3;
+    }
+
+    return pool.map(function(r){
+      var pen = 0;
+      if (r.look.dayType === "work" && weekend) pen = DAYTYPE_PENALTY;
+      else if (r.look.dayType === "weekend" && !weekend) pen = DAYTYPE_PENALTY;
+      return { look: r.look, score: r.base + pen + r.r * JITTER };
+    }).sort(function(a,b){
+      return a.score - b.score || a.look.id.localeCompare(b.look.id);
+    });
+  }
+
+  function takeThree(pool, avoid){
+    var out = [];
+    for (var i = 0; i < pool.length && out.length < 3; i++){
+      if (avoid.indexOf(pool[i].look.id) !== -1) continue;
+      out.push(pool[i].look);
+    }
+    return out;
+  }
+
+  /* avoidAll: 오늘과 최대한 겹치지 않게, hardAvoid: 그래도 3개가 안 되면 PICK1 만은 피함 */
+  function pickPicks(day, avoidAll, hardAvoid){
+    var safe = avoidAll || [];
+    var hard = hardAvoid ? [hardAvoid] : [];
+    var plans = [
+      { extra:0,  avoid:safe },
+      { extra:6,  avoid:safe },
+      { extra:6,  avoid:hard },
+      { extra:12, avoid:hard }
+    ];
+    for (var i = 0; i < plans.length; i++){
+      var picked = takeThree(orderedPool(day, plans[i].extra), plans[i].avoid);
+      if (picked.length === 3) return picked;
+    }
+    var all = orderedPool(day, 12).slice(0, 3).map(function(r){ return r.look; });
+    if (hard.length && all.length > 1 && all[0].id === hardAvoid){
+      var swap = all[0]; all[0] = all[1]; all[1] = swap;
+    }
+    return all;
   }
 
   function num(v, digits){ return (v == null || isNaN(v)) ? "–" : Number(v).toFixed(digits == null ? 1 : digits); }
@@ -392,10 +605,10 @@
     else if (day.precip >= 20) out.push(["rain","작은 우산 두면 든든"]);
     if (day.tmin <= -7) out.push(["cool","한파 — 이너웨어까지"]);
     else if (day.tmin <= 5) out.push(["cool","목도리 · 기모 레이어"]);
-    if (range >= 8) out.push(["","일교차 " + num(range,1) + "° — 벗을 수 있는 겉옷"]);
+    if (range >= 8) out.push(["", "일교차 " + num(range,1) + "° — 벗을 수 있는 겉옷"]);
     if (day.tmax >= 33) out.push(["hot","린넨 · 쿨링 소재"]);
     else if (day.tmax >= 27) out.push(["hot","통풍 좋은 소재"]);
-    if (!out.length) out.push(["","가벼운 겉옷 하나면 충분"]);
+    if (!out.length) out.push(["", "가벼운 겉옷 하나면 충분"]);
     return out;
   }
 
@@ -455,7 +668,7 @@
     }).join("");
   }
 
-  function featureCard(look, rankNo, day){
+  function featureCard(look, rankNo){
     return ''
       + '<article class="feature">'
       +   '<img src="' + look.img + '" alt="' + look.title + ' 룩북" width="868" height="1157" decoding="async" fetchpriority="high">'
@@ -491,22 +704,35 @@
       + '</article>';
   }
 
-  function renderPicks(day, isToday){
-    var ranked = rank(day);
-    var top = ranked.slice(0,3).map(function(r){ return r.look; });
-    var html = featureCard(top[0], 1, day)
-      + '<div class="rows">' + rowCard(top[1], 2) + rowCard(top[2], 3) + '</div>';
+  /* 오늘/내일을 함께 계산해 두 날의 PICK 1이 겹치지 않게 함 */
+  function renderAllPicks(){
+    var t0 = dayAt(0), t1 = dayAt(1);
+    var today = pickPicks(t0, [], null);
+    var avoid = today.map(function(l){ return l.id; });
+    var tomorrow = pickPicks(t1, avoid, avoid[0]);
+    return { today: today, tomorrow: tomorrow };
+  }
+
+  function renderPicks(picks, isToday){
+    var html = featureCard(picks[0], 1)
+      + '<div class="rows">' + rowCard(picks[1], 2) + rowCard(picks[2], 3) + '</div>';
     var box = $("picks");
     box.className = "fade";
     box.innerHTML = html;
     $("pickTitle").textContent = (isToday ? "오늘의" : "내일의") + " 추천 코디";
   }
 
-  function renderOthers(day){
-    var ranked = rank(day);
-    var topIds = ranked.slice(0,3).map(function(r){ return r.look.id; });
+  function renderOthers(day, picks){
+    var avg = (day.tmax + day.tmin) / 2;
+    var topIds = picks.map(function(l){ return l.id; });
     var rest = LOOKS.filter(function(l){ return topIds.indexOf(l.id) === -1; })
-      .sort(function(a,b){ return a.band[0] - b.band[0]; });
+      .map(function(l){
+        var c = (l.band[0] + l.band[1]) / 2;
+        return { look: l, gap: Math.abs(c - avg) };
+      })
+      .sort(function(a,b){ return a.gap - b.gap || a.look.band[0] - b.look.band[0]; })
+      .map(function(x){ return x.look; });
+
     $("others").innerHTML = rest.map(function(look){
       return ''
         + '<article class="gb">'
@@ -518,6 +744,7 @@
         +   '</div>'
         + '</article>';
     }).join("");
+    $("totalCount").textContent = LOOKS.length + " LOOKS";
   }
 
   function render(){
@@ -534,10 +761,17 @@
     $("subline").textContent = fmtFull(day.date) + " · 최저 " + num(day.tmin,1) + "° / 최고 " + num(day.tmax,1)
       + "° · 강수 " + Math.round(day.precip) + "%";
 
+    var all = renderAllPicks();
+    var picks = isToday ? all.today : all.tomorrow;
+
     renderWeather(day, isToday);
     renderChips(day);
-    renderPicks(day, isToday);
-    renderOthers(day);
+    renderPicks(picks, isToday);
+    renderOthers(day, picks);
+
+    $("pickHint").textContent = isWeekend(day.date)
+      ? "주말 — 데이트 · 나들이룩 우선"
+      : "평일 — 출근룩 우선";
 
     var t = state.updatedAt || new Date();
     $("stamp").textContent = (state.fallback ? "기본값 · " : "업데이트 ") + String(t.getHours()).padStart(2,"0") + ":" + String(t.getMinutes()).padStart(2,"0");
@@ -552,8 +786,16 @@
     window.scrollTo({ top:0, behavior:"smooth" });
   }
 
+  /* 다른 코디 조합 — 시드 오프셋을 올려 같은 날씨 안에서 다시 뽑기 */
+  function reshuffle(){
+    state.offset = (state.offset + 1) % 97;
+    if (!state.data) return;
+    render();
+  }
+
   $("tabToday").addEventListener("click", function(){ selectTab("today"); });
   $("tabTomorrow").addEventListener("click", function(){ selectTab("tomorrow"); });
+  $("reshuffle").addEventListener("click", reshuffle);
   $("refresh").addEventListener("click", load);
 
   load();
