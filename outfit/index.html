@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="오늘 뭐 입지">
+<meta name="description" content="오늘·내일 실시간 날씨에 맞춘 한국 트렌드 코디 추천 룩북">
+<title>오늘 뭐 입지 · 날씨 맞춤 코디</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A5%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f6f3ec;
+    --paper:#fffdf8;
+    --ink:#191712;
+    --muted:#7d7669;
+    --line:#e6e0d3;
+    --forest:#2f4a3b;
+    --clay:#b0603d;
+    --shadow:0 10px 30px -18px rgba(40,34,22,.45);
+    --r:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Helvetica Neue",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+  .serif{font-family:ui-serif,"New York","AppleMyungjo","Nanum Myeongjo",serif}
+
+  /* ---------- header / tabs ---------- */
+  .top{position:sticky;top:0;z-index:30;
+    background:rgba(246,243,236,.86);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid rgba(230,224,211,.9);
+    padding-top:env(safe-area-inset-top);
+  }
+  .brandbar{display:flex;align-items:baseline;justify-content:space-between;
+    padding:12px 20px 8px;}
+  .brand{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:700;color:var(--forest)}
+  .brand b{letter-spacing:.1em}
+  .brand .dot{color:var(--clay);margin:0 6px}
+  .stamp{font-size:10.5px;color:var(--muted);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .tabs{display:flex;gap:6px;padding:0 14px 10px}
+  .tab{flex:1;padding:11px 8px 10px;border-radius:14px;border:1px solid transparent;
+    font-size:14px;font-weight:600;color:var(--muted);letter-spacing:-.01em;
+    display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .2s,color .2s,border-color .2s}
+  .tab small{font-size:10px;font-weight:500;letter-spacing:.04em;opacity:.75;font-variant-numeric:tabular-nums}
+  .tab[aria-selected="true"]{background:var(--ink);color:#fbf8f1;border-color:var(--ink);box-shadow:var(--shadow)}
+  .tab[aria-selected="true"] small{opacity:.7}
+
+  main{padding:0 0 60px;max-width:560px;margin:0 auto}
+  .pad{padding-left:20px;padding-right:20px}
+
+  /* ---------- masthead ---------- */
+  .mast{padding:22px 20px 14px}
+  .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);font-weight:700}
+  h1{margin:8px 0 0;font-size:38px;line-height:1.08;letter-spacing:-.035em;font-weight:600}
+  h1 em{font-style:normal;color:var(--forest)}
+  .sub{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55}
+
+  /* ---------- weather ---------- */
+  .wx{margin:6px 16px 0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+    padding:18px 18px 14px;box-shadow:var(--shadow)}
+  .wx-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .wx-when{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .wx-temp{font-size:52px;line-height:1;letter-spacing:-.04em;margin:8px 0 4px;font-weight:500;font-variant-numeric:tabular-nums}
+  .wx-temp span{font-size:26px;vertical-align:top;margin-left:2px;color:var(--muted)}
+  .wx-cond{font-size:13px;color:var(--muted)}
+  .wx-cond b{color:var(--ink);font-weight:600}
+  .wx-icon{font-size:44px;line-height:1;filter:saturate(.9)}
+  .wx-stats{display:flex;gap:8px;margin-top:16px;border-top:1px solid var(--line);padding-top:13px}
+  .wx-stats div{flex:1;text-align:center}
+  .wx-stats div + div{border-left:1px solid var(--line)}
+  .wx-stats span{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .wx-stats b{display:block;margin-top:4px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+  .wx-note{margin-top:12px;font-size:11.5px;color:var(--clay);line-height:1.5;display:none}
+  .wx-note.show{display:block}
+  .wx-note button{text-decoration:underline;font-weight:600;margin-left:4px}
+
+  /* ---------- chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:7px;padding:14px 20px 4px}
+  .chip{font-size:12px;line-height:1;padding:9px 12px;border-radius:999px;border:1px solid var(--line);
+    background:#fffefb;color:#4b463c;font-weight:500;letter-spacing:-.01em}
+  .chip.hot{background:#fdf1ea;border-color:#f0d7c8;color:#8d4526}
+  .chip.cool{background:#eef2ef;border-color:#d6e0d8;color:#2f4a3b}
+
+  /* ---------- section head ---------- */
+  .sec{padding:26px 20px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+  .sec-en{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--clay);font-weight:700}
+  .sec-head h2{margin:0;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+
+  /* ---------- feature pick ---------- */
+  .feature{position:relative;border-radius:22px;overflow:hidden;background:#ded7c9;box-shadow:var(--shadow)}
+  .feature img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
+  .feature .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,14,11,.82) 0%,rgba(15,14,11,.42) 26%,rgba(15,14,11,0) 58%)}
+  .feature .overlay{position:absolute;left:0;right:0;bottom:0;padding:20px 18px 18px;color:#fdfaf3}
+  .pick-no{display:inline-block;font-size:9.5px;letter-spacing:.2em;font-weight:700;padding:5px 9px;border:1px solid rgba(253,250,243,.55);border-radius:999px;margin-bottom:10px}
+  .feature h3{margin:0;font-size:25px;line-height:1.24;letter-spacing:-.03em;font-weight:600;text-shadow:0 1px 18px rgba(0,0,0,.25)}
+  .feature .meta{margin:8px 0 0;font-size:11.5px;letter-spacing:.02em;opacity:.86}
+  .feature .desc{margin:9px 0 0;font-size:13px;line-height:1.6;opacity:.92;max-width:34em}
+
+  /* ---------- row picks ---------- */
+  .rows{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+  .rowcard{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 6px 20px -18px rgba(40,34,22,.5)}
+  .rowcard img{width:88px;height:117px;object-fit:cover;object-position:50% 20%;border-radius:11px;flex:0 0 auto;background:#e8e2d5}
+  .rowcard .rc-body{min-width:0;padding:3px 2px 2px 0;display:flex;flex-direction:column}
+  .rowcard .meta{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);font-weight:700}
+  .rowcard h3{margin:5px 0 0;font-size:16.5px;line-height:1.3;letter-spacing:-.025em;font-weight:600}
+  .rowcard p{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:8px}
+  .tag{font-size:10.5px;color:#5a5448;background:#f3efe5;border-radius:6px;padding:4px 7px;letter-spacing:-.01em;white-space:nowrap}
+
+  /* ---------- lookbook grid ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gb{border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:0 6px 20px -18px rgba(40,34,22,.5)}
+  .gb img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 18%;background:#e8e2d5}
+  .gb .gb-body{padding:10px 11px 12px}
+  .gb .tempband{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);font-weight:700;font-variant-numeric:tabular-nums}
+  .gb h3{margin:4px 0 0;font-size:13.5px;line-height:1.32;letter-spacing:-.02em;font-weight:600}
+  .gb p{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+
+  /* ---------- note / footer ---------- */
+  .guide{margin:26px 20px 0;padding:16px 17px;border-radius:16px;background:var(--forest);color:#eef2ec}
+  .guide h3{margin:0 0 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c7d6c9;font-weight:700}
+  .guide p{margin:0;font-size:13px;line-height:1.62;opacity:.94}
+  footer{margin:26px 20px 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.7}
+  footer button{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+  .fade{animation:fade .32s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .skel{height:300px;border-radius:22px;background:linear-gradient(100deg,#eae4d7,#f4efe4,#eae4d7);background-size:200% 100%;animation:sh 1.2s infinite linear}
+  @keyframes sh{to{background-position:-200% 0}}
+  @media (prefers-reduced-motion:reduce){.fade,.skel{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brandbar">
+    <div class="brand"><b>OUTFIT</b><span class="dot">·</span>SEOUL</div>
+    <div class="stamp" id="stamp">—</div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="날짜 선택">
+    <button class="tab" role="tab" id="tabToday" aria-selected="true" data-tab="today">오늘<small>—</small></button>
+    <button class="tab" role="tab" id="tabTomorrow" aria-selected="false" data-tab="tomorrow">내일<small>—</small></button>
+  </nav>
+</header>
+
+<main>
+  <section class="mast">
+    <div class="kicker" id="kicker">TODAY'S WEATHER</div>
+    <h1 class="serif" id="headline">오늘 뭐 입지?</h1>
+    <p class="sub" id="subline">서울 관악 · 성수동 출근길 기준으로 오늘과 내일의 코디를 골라 드려요.</p>
+  </section>
+
+  <section class="wx" id="wx" aria-live="polite">
+    <div class="skel" style="height:190px;border-radius:14px"></div>
+  </section>
+
+  <section class="chips" id="chips" aria-label="오늘의 체크 포인트"></section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-en">PICKS</span>
+      <h2 id="pickTitle">오늘의 추천 코디</h2>
+    </div>
+    <div id="picks"><div class="skel"></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-en">LOOKBOOK</span>
+      <h2>다른 기온대 코디</h2>
+    </div>
+    <div class="grid" id="others"></div>
+  </section>
+
+  <section class="guide">
+    <h3>How to use</h3>
+    <p>기온은 거리·바람에 따라 다르게 느껴져요. 최저 기온에 맞춰 겉옷을 고르고, 최고 기온에 맞춰 안쪽 레이어를 조절하면 하루가 편해요. 비 확률 40%가 넘으면 신발부터 방수로 바꾸는 게 좋아요.</p>
+  </section>
+
+  <footer>
+    <div>날씨 데이터 · Open-Meteo (실시간 예보)</div>
+    <div>이미지 · AI로 생성한 스타일 룩북 (실제 상품 아님)</div>
+    <div style="margin-top:8px"><button id="refresh" type="button">날씨 다시 불러오기</button></div>
+  </footer>
+</main>
+
+<noscript><p style="padding:20px">코디 추천을 보려면 JavaScript를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+  "use strict";
+
+  var API = "https://api.open-meteo.com/v1/forecast?latitude=37.484&longitude=126.937"
+    + "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weathercode"
+    + "&current=temperature_2m,apparent_temperature,weathercode"
+    + "&timezone=Asia%2FSeoul&forecast_days=3";
+
+  var WMO = {
+    0:["☀️","맑음"], 1:["🌤️","대체로 맑음"], 2:["⛅","구름 조금"], 3:["☁️","흐림"],
+    45:["🌫️","안개"], 48:["🌫️","짙은 안개"],
+    51:["🌦️","약한 이슬비"], 53:["🌦️","이슬비"], 55:["🌧️","제법 오는 이슬비"],
+    56:["🌧️","언 이슬비"], 57:["🌧️","언 이슬비"],
+    61:["🌧️","비"], 63:["🌧️","비"], 65:["🌧️","강한 비"],
+    66:["🌧️","언 비"], 67:["🌧️","언 비"],
+    71:["🌨️","눈"], 73:["🌨️","눈"], 75:["❄️","많은 눈"], 77:["🌨️","싸락눈"],
+    80:["🌦️","소나기"], 81:["🌦️","소나기"], 82:["⛈️","강한 소나기"],
+    85:["🌨️","소낙눈"], 86:["❄️","강한 소낙눈"],
+    95:["⛈️","뇌우"], 96:["⛈️","뇌우·우박"], 99:["⛈️","뇌우·우박"]
+  };
+
+  var LOOKS = [
+    {
+      id:"puffer", img:"images/winter-puffer.jpg",
+      title:"숏패딩 + 와이드 데님",
+      mood:"한파 · 주말",
+      band:[-12,4],
+      desc:"영하로 떨어지는 날의 정답. 광택 있는 크롭 숏패딩에 하이넥 니트, 밑단이 툭 떨어지는 와이드 데님과 청키 스니커즈로 무게 중심을 잡아요.",
+      items:["크롭 숏패딩","하이넥 니트","와이드 데님","청키 스니커즈"]
+    },
+    {
+      id:"longcoat", img:"images/winter-longcoat.jpg",
+      title:"오버핏 롱코트 + 머플러",
+      mood:"겨울 출근룩",
+      band:[0,9],
+      desc:"무릎 아래로 떨어지는 캐멀 롱코트에 아이보리 터틀넥과 긴 머플러. 바람 부는 아침에도 얇게 입고 따뜻해 보이는 조합이에요.",
+      items:["오버핏 캐멀 롱코트","아이보리 터틀넥","울 머플러","와이드 슬랙스 · 로퍼"]
+    },
+    {
+      id:"tweed", img:"images/tweed-jacket.jpg",
+      title:"크롭 트위드 자켓 + 슬랙스",
+      mood:"출근 · 하객룩",
+      band:[7,15],
+      desc:"골드 버튼이 포인트인 크림 트위드에 화이트 셔츠, 하이웨이스트 차콜 슬랙스. 회의 있는 날부터 저녁 약속까지 한 벌로 해결돼요.",
+      items:["크롭 트위드 자켓","화이트 셔츠","하이웨이스트 슬랙스","슬링백 힐"]
+    },
+    {
+      id:"shirtknit", img:"images/shirt-knit.jpg",
+      title:"셔츠 + 니트 베스트",
+      mood:"레이어드 데일리",
+      band:[11,19], layers:true,
+      desc:"옥스퍼드 셔츠 위에 네이비 니트 베스트, 아래는 베이지 와이드 팬츠. 일교차 큰 날 아침엔 겉옷을, 낮엔 베스트만 남기면 돼요.",
+      items:["옥스퍼드 셔츠","V넥 니트 베스트","베이지 와이드 팬츠","더비 슈즈"]
+    },
+    {
+      id:"rain", img:"images/rain-trench.jpg",
+      title:"트렌치 + 첼시부츠",
+      mood:"비 오는 날",
+      band:[7,18], rain:true,
+      desc:"비 확률이 높은 날엔 발목 길이 트렌치에 그레이 니트, 검정 첼시부츠. 젖은 노면에 튀는 물도 막아 주고 저녁 약속에도 어색하지 않아요.",
+      items:["발목 트렌치 코트","그레이 크루넥 니트","스트레이트 데님","레더 첼시부츠"]
+    },
+    {
+      id:"cardigan", img:"images/spring-cardigan.jpg",
+      title:"가벼운 가디건 + 새틴 스커트",
+      mood:"주말 · 데이트",
+      band:[17,24], layers:true,
+      desc:"오트밀 가디건을 리브 니트 위에 걸치고 샴페인 새틴 스커트로. 낮 기온이 20도 안팎일 때 가볍게 걸치기 좋은 봄·가을 룩이에요.",
+      items:["오트밀 가디건","리브 니트","새틴 미디 스커트","로우 스니커즈"]
+    },
+    {
+      id:"linen", img:"images/summer-linen.jpg",
+      title:"린넨 셔츠 + 린넨 쇼츠",
+      mood:"여름 · 휴가",
+      band:[24,40],
+      desc:"더운 날엔 흰 린넨 셔츠를 툭 걸치고 베이지 린넨 쇼츠. 라탄 백과 샌들만 더하면 휴가철 카페 룩이 완성돼요.",
+      items:["오버핏 린넨 셔츠","린넨 쇼츠","라탄 토트백","레더 샌들"]
+    }
+  ];
+
+  var state = { data:null, tab:"today", fallback:false, note:"", updatedAt:null };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var WD = ["일","월","화","수","목","금","토"];
+
+  function isoLocal(d){
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  }
+  function parseDate(s){ return new Date(s + "T00:00:00"); }
+  function fmtFull(s){ var d = parseDate(s); return d.getFullYear() + "년 " + (d.getMonth()+1) + "월 " + d.getDate() + "일 " + WD[d.getDay()] + "요일"; }
+  function fmtShort(s){ var d = parseDate(s); return (d.getMonth()+1) + "/" + d.getDate(); }
+  function fmtTag(s){ var d = parseDate(s); return (d.getMonth()+1) + "." + d.getDate() + " (" + WD[d.getDay()] + ")"; }
+
+  function fallbackData(){
+    var days = [], now = new Date();
+    for (var i=0;i<3;i++){ var d = new Date(now.getTime()); d.setDate(now.getDate()+i); days.push(isoLocal(d)); }
+    return {
+      daily:{ time:days,
+        temperature_2m_max:[6,5,4],
+        temperature_2m_min:[-2,-3,-4],
+        precipitation_probability_max:[20,30,40],
+        weathercode:[3,3,71] },
+      current:{ temperature_2m:2.5, apparent_temperature:-0.5, weathercode:3 }
+    };
+  }
+
+  function load(){
+    $("stamp").textContent = "불러오는 중…";
+    fetch(API, { cache:"no-store" }).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(j){
+      if (!j || !j.daily || !j.daily.time || !j.daily.time.length) throw new Error("empty");
+      state.data = j; state.fallback = false; state.note = "";
+      state.updatedAt = new Date(); render();
+    }).catch(function(e){
+      state.data = fallbackData(); state.fallback = true;
+      state.note = "지금 실시간 예보를 못 받아 와서 기본 겨울값으로 보여드려요. 잠시 뒤 다시 불러와 주세요.";
+      state.updatedAt = new Date();
+      console.warn("weather fallback:", e && e.message);
+      render();
+    });
+  }
+
+  function dayAt(i){
+    var d = state.data.daily;
+    var cur = (i === 0) ? state.data.current : null;
+    return {
+      idx:i,
+      date: d.time[i],
+      tmax: d.temperature_2m_max[i],
+      tmin: d.temperature_2m_min[i],
+      precip: (d.precipitation_probability_max && d.precipitation_probability_max[i] != null) ? d.precipitation_probability_max[i] : 0,
+      code: d.weathercode ? d.weathercode[i] : 3,
+      cur: cur
+    };
+  }
+
+  function dist(look, avg){
+    if (look.band[0] === undefined) return 0;
+    if (avg < look.band[0]) return look.band[0] - avg;
+    if (avg > look.band[1]) return avg - look.band[1];
+    return 0;
+  }
+
+  function rank(day){
+    var avg = (day.tmax + day.tmin) / 2;
+    var range = day.tmax - day.tmin;
+    var wet = day.precip >= 40;
+    return LOOKS.map(function(look, i){
+      var s = dist(look, avg);
+      if (look.rain) s += wet ? -3 : 3.6;
+      if (look.layers && range >= 9) s -= 0.7;
+      if (look.id === "puffer" && day.tmin <= -7) s -= 0.8;
+      return { look: look, score: s, i: i };
+    }).sort(function(a,b){ return a.score - b.score || a.i - b.i; });
+  }
+
+  function num(v, digits){ return (v == null || isNaN(v)) ? "–" : Number(v).toFixed(digits == null ? 1 : digits); }
+
+  function chipsFor(day){
+    var out = [], range = day.tmax - day.tmin, avg = (day.tmax + day.tmin)/2;
+    if (day.precip >= 70) out.push(["rain","우산 필수 · 방수 신발"]);
+    else if (day.precip >= 40) out.push(["rain","우산 챙기기"]);
+    else if (day.precip >= 20) out.push(["rain","작은 우산 두면 든든"]);
+    if (day.tmin <= -7) out.push(["cool","한파 — 이너웨어까지"]);
+    else if (day.tmin <= 3) out.push(["cool","목도리 · 기모 레이어"]);
+    if (range >= 9) out.push(["","일교차 " + num(range,1) + "° — 벗을 수 있는 겉옷"]);
+    if (day.tmax >= 33) out.push(["hot","린넨 · 쿨링 소재"]);
+    else if (day.tmax >= 27) out.push(["hot","통풍 좋은 소재"]);
+    if (!out.length) out.push(["","가벼운 겉옷 하나면 충분"]);
+    return out;
+  }
+
+  function bandLabel(look){
+    var a = look.band[0], b = look.band[1];
+    if (a <= -10) return "영하 ~ " + b + "°";
+    if (b >= 30) return a + "° 이상";
+    return a + " ~ " + b + "°";
+  }
+
+  function renderWeather(day, isToday){
+    var w = WMO[day.code] || ["🌡️","—"];
+    var big, bigLabel, when;
+    if (isToday && day.cur && day.cur.temperature_2m != null){
+      big = num(day.cur.temperature_2m,1);
+      bigLabel = "지금 기온";
+      when = "NOW · 서울 관악";
+    } else {
+      big = num(day.tmax,1);
+      bigLabel = "낮 최고";
+      when = "FORECAST · 서울 관악";
+    }
+    var cond = w[1];
+    var feel = (isToday && day.cur && day.cur.apparent_temperature != null)
+      ? "체감 " + num(day.cur.apparent_temperature,1) + "°"
+      : "최저 " + num(day.tmin,1) + "°";
+
+    var html = ""
+      + '<div class="wx-top">'
+      +   '<div>'
+      +     '<div class="wx-when">' + when + '</div>'
+      +     '<div class="wx-temp">' + big + '<span>°</span></div>'
+      +     '<div class="wx-cond"><b>' + cond + '</b> · ' + feel + '</div>'
+      +     '<div class="wx-cond" style="margin-top:2px;font-size:11.5px;opacity:.8">' + bigLabel + ' 기준 · ' + fmtTag(day.date) + '</div>'
+      +   '</div>'
+      +   '<div class="wx-icon" aria-hidden="true">' + w[0] + '</div>'
+      + '</div>'
+      + '<div class="wx-stats">'
+      +   '<div><span>최저</span><b>' + num(day.tmin,1) + '°</b></div>'
+      +   '<div><span>최고</span><b>' + num(day.tmax,1) + '°</b></div>'
+      +   '<div><span>강수</span><b>' + Math.round(day.precip) + '%</b></div>'
+      + '</div>';
+
+    if (state.fallback){
+      html += '<div class="wx-note show">' + state.note + '<button type="button" id="retry">다시 시도</button></div>';
+    }
+    $("wx").innerHTML = html;
+    var retry = $("retry");
+    if (retry) retry.addEventListener("click", load);
+  }
+
+  function renderChips(day){
+    var list = chipsFor(day);
+    $("chips").innerHTML = list.map(function(c){
+      var cls = c[0] ? " " + c[0] : "";
+      return '<span class="chip' + cls + '">' + c[1] + '</span>';
+    }).join("");
+  }
+
+  function featureCard(look, rankNo, day){
+    return ''
+      + '<article class="feature">'
+      +   '<img src="' + look.img + '" alt="' + look.title + ' 룩북" width="868" height="1157" decoding="async" fetchpriority="high">'
+      +   '<div class="veil"></div>'
+      +   '<div class="overlay">'
+      +     '<span class="pick-no">PICK ' + rankNo + '</span>'
+      +     '<h3 class="serif">' + look.title + '</h3>'
+      +     '<p class="meta">' + look.mood + ' · 추천 기온 ' + bandLabel(look) + '</p>'
+      +     '<p class="desc">' + look.desc + '</p>'
+      +   '</div>'
+      + '</article>';
+  }
+
+  function rowCard(look, rankNo){
+    var tags = look.items.slice(0,4).map(function(t){ return '<span class="tag">' + t + '</span>'; }).join("");
+    return ''
+      + '<article class="rowcard">'
+      +   '<img src="' + look.img + '" alt="' + look.title + ' 룩북" width="868" height="1157" loading="lazy" decoding="async">'
+      +   '<div class="rc-body">'
+      +     '<div class="meta">PICK ' + rankNo + ' · ' + look.mood + '</div>'
+      +     '<h3>' + look.title + '</h3>'
+      +     '<p>' + look.desc + '</p>'
+      +     '<div class="tags">' + tags + '</div>'
+      +   '</div>'
+      + '</article>';
+  }
+
+  function renderPicks(day, isToday){
+    var ranked = rank(day);
+    var top = ranked.slice(0,3).map(function(r){ return r.look; });
+    var html = featureCard(top[0], 1, day)
+      + '<div class="rows">' + rowCard(top[1], 2) + rowCard(top[2], 3) + '</div>';
+    var box = $("picks");
+    box.className = "fade";
+    box.innerHTML = html;
+    $("pickTitle").textContent = (isToday ? "오늘의" : "내일의") + " 추천 코디";
+  }
+
+  function renderOthers(day){
+    var ranked = rank(day);
+    var topIds = ranked.slice(0,3).map(function(r){ return r.look.id; });
+    var rest = LOOKS.filter(function(l){ return topIds.indexOf(l.id) === -1; })
+      .sort(function(a,b){ return a.band[0] - b.band[0]; });
+    $("others").innerHTML = rest.map(function(look){
+      return ''
+        + '<article class="gb">'
+        +   '<img src="' + look.img + '" alt="' + look.title + ' 룩북" width="868" height="1157" loading="lazy" decoding="async">'
+        +   '<div class="gb-body">'
+        +     '<div class="tempband">' + bandLabel(look) + '</div>'
+        +     '<h3>' + look.title + '</h3>'
+        +     '<p>' + look.mood + '</p>'
+        +   '</div>'
+        + '</article>';
+    }).join("");
+  }
+
+  function render(){
+    if (!state.data) return;
+    var isToday = state.tab === "today";
+    var day = dayAt(isToday ? 0 : 1);
+    var today = dayAt(0), tomorrow = dayAt(1);
+
+    $("tabToday").querySelector("small").textContent = fmtShort(today.date) + " " + WD[parseDate(today.date).getDay()] + "요일";
+    $("tabTomorrow").querySelector("small").textContent = fmtShort(tomorrow.date) + " " + WD[parseDate(tomorrow.date).getDay()] + "요일";
+
+    $("kicker").textContent = isToday ? "TODAY · SEOUL" : "TOMORROW · SEOUL";
+    $("headline").innerHTML = isToday ? "오늘 뭐 <em>입지</em>?" : "내일 뭐 <em>입지</em>?";
+    $("subline").textContent = fmtFull(day.date) + " · 최저 " + num(day.tmin,1) + "° / 최고 " + num(day.tmax,1)
+      + "° · 강수 " + Math.round(day.precip) + "%";
+
+    renderWeather(day, isToday);
+    renderChips(day);
+    renderPicks(day, isToday);
+    renderOthers(day);
+
+    var t = state.updatedAt || new Date();
+    $("stamp").textContent = (state.fallback ? "기본값 · " : "업데이트 ") + String(t.getHours()).padStart(2,"0") + ":" + String(t.getMinutes()).padStart(2,"0");
+  }
+
+  function selectTab(name){
+    if (state.tab === name) return;
+    state.tab = name;
+    $("tabToday").setAttribute("aria-selected", name === "today" ? "true" : "false");
+    $("tabTomorrow").setAttribute("aria-selected", name === "tomorrow" ? "true" : "false");
+    render();
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+
+  $("tabToday").addEventListener("click", function(){ selectTab("today"); });
+  $("tabTomorrow").addEventListener("click", function(){ selectTab("tomorrow"); });
+  $("refresh").addEventListener("click", load);
+
+  load();
+  // 오래 열어 둔 탭도 30분마다 한 번씩만 조용히 갱신
+  setInterval(function(){ if (!document.hidden) load(); }, 30 * 60 * 1000);
+})();
+</script>
+</body>
+</html>
