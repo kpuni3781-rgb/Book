@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="오늘 뭐 입지">
-<meta name="description" content="오늘·내일 실시간 날씨에 맞춘 한국 트렌드 코디 추천 룩북 20선 — 평일·주말, 날짜마다 자동으로 달라지는 추천">
+<meta name="description" content="오늘·내일 실시간 날씨에 맞춘 한국 트렌드 코디 추천 룩북 20선 — 평일·주말, 날짜마다 자동으로 달라지는 추천 · 컬러별 코디 검색 · 코디북 최신 코디">
 <title>오늘 뭐 입지 · 날씨 맞춤 코디</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A5%3C/text%3E%3C/svg%3E">
 <style>
@@ -152,7 +152,87 @@
   .gb .tempband{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);font-weight:700;font-variant-numeric:tabular-nums}
   .gb h3{margin:4px 0 0;font-size:13.5px;line-height:1.32;letter-spacing:-.02em;font-weight:600}
   .gb p{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+  .gb .gb-links{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .gb .gb-links a{font-size:10.5px;font-weight:700;color:var(--forest);background:#f1f4f0;
+    border:1px solid #dbe3dc;border-radius:7px;padding:5px 8px;text-decoration:none;letter-spacing:-.01em}
+  .gb .gb-links a:active{opacity:.8}
   .count{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  /* ---------- color search ---------- */
+  .csearch{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+    padding:15px 15px 16px;box-shadow:var(--shadow)}
+  .cchips{display:flex;flex-wrap:wrap;gap:6px}
+  .cchip{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:999px;
+    border:1px solid var(--line);background:#fffefb;font-size:12px;font-weight:600;color:#4b463c;
+    letter-spacing:-.01em;transition:background .16s,color .16s,border-color .16s,transform .1s}
+  .cchip:active{transform:scale(.97)}
+  .cchip .dotc{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.14);flex:0 0 auto}
+  .cchip[aria-pressed="true"]{background:var(--ink);color:#fbf8f1;border-color:var(--ink)}
+  .cchip[aria-pressed="true"] .dotc{box-shadow:0 0 0 2px rgba(251,248,241,.45)}
+  .cform{display:flex;gap:7px;margin-top:10px}
+  .cform input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--line);
+    background:#fffefb;font:inherit;font-size:13px;color:var(--ink);letter-spacing:-.01em}
+  .cform input::placeholder{color:#a9a193}
+  .cform input:focus{outline:none;border-color:#b9c6bd;box-shadow:0 0 0 3px rgba(47,74,59,.08)}
+  .cform button{flex:0 0 auto;padding:0 15px;border-radius:12px;background:var(--ink);color:#fbf8f1;
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+  .cform button:active{opacity:.85}
+  .cresult{margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
+  .cresult .cq{font-size:11.5px;color:var(--muted);line-height:1.55;letter-spacing:-.01em}
+  .cresult .cq b{color:var(--ink);font-weight:600}
+  .cresult .cq i{font-style:normal;color:var(--clay);font-weight:600}
+  .cres-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .cres-links a{display:inline-flex;align-items:center;gap:5px;padding:9px 12px;border-radius:999px;
+    font-size:11.5px;font-weight:700;text-decoration:none;letter-spacing:-.01em}
+  .cres-links a:active{transform:scale(.97)}
+  .cres-links a.pin{background:#f3ede3;color:#141312;border:1px solid var(--line)}
+  .cres-links a.snap{background:#141312;color:#fdfaf3}
+  .cres-links a.store{background:#fffefb;color:var(--forest);border:1px solid #cfd9d1}
+
+  /* ---------- codibook feed ---------- */
+  .codi-meta{font-size:10.5px;color:var(--muted);letter-spacing:-.01em;line-height:1.4}
+  .iggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:14px;overflow:hidden}
+  .ig{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:4px;overflow:hidden;
+    background:#e8e2d5;border:0;padding:0;cursor:pointer}
+  .ig img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+  .ig:active img{transform:scale(1.03)}
+  .ig .lk{position:absolute;right:6px;bottom:5px;font-size:10px;font-weight:700;color:#fff;
+    text-shadow:0 1px 5px rgba(0,0,0,.65);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .ig .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:10px;color:#9a9284;background:#efe9dd}
+  .ig.failed:after{content:"이미지 없음";position:absolute;inset:0;display:flex;align-items:center;
+    justify-content:center;font-size:10px;color:#9a9284;background:#efe9dd}
+  .codi-err{font-size:12.5px;color:var(--muted);line-height:1.6;padding:14px 2px}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:60;display:none;padding:16px;
+    background:rgba(12,11,9,.7);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+  .modal.show{display:flex;align-items:center;justify-content:center}
+  .sheet{position:relative;width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow:auto;
+    background:var(--paper);border-radius:20px;box-shadow:0 30px 70px -28px rgba(0,0,0,.65);
+    -webkit-overflow-scrolling:touch}
+  .sheet .shot{position:relative;background:#e8e2d5}
+  .sheet .shot img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
+  .sheet .x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;
+    background:rgba(20,19,18,.62);color:#fdfaf3;font-size:16px;line-height:32px;text-align:center;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .sheet .sbody{padding:15px 17px 18px}
+  .sheet h3{margin:0;font-size:18px;line-height:1.36;letter-spacing:-.025em;font-weight:600}
+  .sheet .sby{margin:7px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:-.01em}
+  .sheet .mtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .sheet .mtags span{font-size:11px;color:#4b463c;background:#f3efe5;border-radius:6px;padding:4px 7px}
+  .sheet .mitems{margin-top:13px;border-top:1px solid var(--line);padding-top:11px}
+  .sheet .mitems h4{margin:0 0 7px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);font-weight:700}
+  .sheet .mitems li{font-size:12px;color:#4b463c;line-height:1.5;list-style:none;padding-left:9px;position:relative}
+  .sheet .mitems li+li{margin-top:3px}
+  .sheet .mitems li:before{content:"·";position:absolute;left:0;color:var(--clay)}
+  .sheet .mitems b{font-weight:600;color:var(--ink)}
+  .sheet .mgo{display:flex;gap:7px;margin-top:14px}
+  .sheet .mgo a{flex:1;text-align:center;padding:11px 10px;border-radius:12px;font-size:12.5px;
+    font-weight:700;text-decoration:none;letter-spacing:-.01em}
+  .sheet .mgo a.main{background:var(--forest);color:#f1f5ef}
+  .sheet .mgo a.sub{background:#f3ede3;color:#141312;border:1px solid var(--line)}
+  body.locked{overflow:hidden}
 
   /* ---------- note / footer ---------- */
   .guide{margin:26px 20px 0;padding:16px 17px;border-radius:16px;background:var(--forest);color:#eef2ec}
@@ -195,6 +275,21 @@
 
   <section class="chips" id="chips" aria-label="코디 체크 포인트"></section>
 
+  <section class="sec" id="colorSec">
+    <div class="sec-head">
+      <span class="sec-en">COLOR SEARCH</span>
+      <h2>컬러별 코디 검색</h2>
+    </div>
+    <div class="csearch">
+      <div class="cchips" id="colorChips" role="group" aria-label="인기 컬러"></div>
+      <form class="cform" id="colorForm" autocomplete="off">
+        <input id="colorInput" type="search" enterkeyhint="search" placeholder="컬러·스타일 키워드 (예: 크림 트렌치)" aria-label="컬러나 스타일 키워드">
+        <button type="submit">검색</button>
+      </form>
+      <div class="cresult" id="colorResult" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section class="sec">
     <div class="sec-head">
       <span class="sec-en">PICKS</span>
@@ -215,6 +310,22 @@
     <div class="grid" id="others"></div>
   </section>
 
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-en">CODIBOOK <span class="count" id="codiCount"></span></span>
+      <h2>코디북 최신 코디</h2>
+    </div>
+    <div class="codi-meta" id="codiMeta">코디북 1페이지에서 매일 새로 고쳐 가져와요</div>
+    <div class="iggrid" id="codiGrid" style="margin-top:10px" aria-busy="true">
+      <div class="ig"><div class="ph">불러오는 중…</div></div>
+      <div class="ig"><div class="ph"></div></div>
+      <div class="ig"><div class="ph"></div></div>
+      <div class="ig"><div class="ph"></div></div>
+      <div class="ig"><div class="ph"></div></div>
+      <div class="ig"><div class="ph"></div></div>
+    </div>
+  </section>
+
   <section class="guide">
     <h3>How to use</h3>
     <p>기온은 거리·바람에 따라 다르게 느껴져요. 최저 기온에 맞춰 겉옷을 고르고, 최고 기온에 맞춰 안쪽 레이어를 조절하면 하루가 편해요. 비 확률 40%가 넘으면 신발부터 방수로 바꾸는 게 좋아요.</p>
@@ -224,9 +335,14 @@
   <footer>
     <div>날씨 데이터 · Open-Meteo (실시간 예보)</div>
     <div>이미지 · AI로 생성한 스타일 룩북 (실제 상품 아님)</div>
+    <div>코디북 최신 코디 · codibook.net (이미지·내용은 코디북 제공)</div>
     <div style="margin-top:8px"><button id="refresh" type="button">날씨 다시 불러오기</button></div>
   </footer>
 </main>
+
+<div class="modal" id="codiModal" role="dialog" aria-modal="true" aria-label="코디북 코디 크게 보기">
+  <div class="sheet" id="codiSheet"></div>
+</div>
 
 <noscript><p style="padding:20px">코디 추천을 보려면 JavaScript를 켜 주세요.</p></noscript>
 
@@ -425,7 +541,7 @@
     }
   ];
 
-  var state = { data:null, tab:"today", fallback:false, note:"", updatedAt:null, offset:0, lastPicks:null, reshuffleFrom:null };
+  var state = { data:null, tab:"today", fallback:false, note:"", updatedAt:null, offset:0, lastPicks:null, reshuffleFrom:null, day:null };
   var forceOnce = /[?&]fallback=1/.test(location.search);
 
   var $ = function(id){ return document.getElementById(id); };
@@ -619,6 +735,43 @@
     return a + " ~ " + b + "°";
   }
 
+  /* ---------- 무신사 스냅 필터 ----------
+     실측 확인(2026-12-01): https://www.musinsa.com/snap/main/recommend
+       gf=F            → 여성
+       seasons=1       → 겨울
+       seasons=2       → 가을
+       seasons=3       → 여름
+       seasons=4       → 봄
+     (선택 후 주소창에 gf=F&seasons=N 형태로 붙는 것을 실제 클릭으로 확인) */
+  var MUSINSA_SNAP = "https://www.musinsa.com/snap/main/recommend";
+  var MUSINSA_SEARCH = "https://www.musinsa.com/search/goods";
+
+  function monthSeason(dateStr){
+    var m = parseDate(dateStr).getMonth() + 1;
+    if (m >= 3 && m <= 5) return { name:"봄", code:4 };
+    if (m >= 6 && m <= 8) return { name:"여름", code:3 };
+    if (m >= 9 && m <= 11) return { name:"가을", code:2 };
+    return { name:"겨울", code:1 };
+  }
+
+  /* 코디 자체의 기온대를 우선하고, 중간 기온대는 그날 날짜의 계절을 따름 */
+  function lookSeason(look){
+    var c = (look.band[0] + look.band[1]) / 2;
+    if (c >= 22) return { name:"여름", code:3 };
+    if (c <= 7) return { name:"겨울", code:1 };
+    return monthSeason(state.day ? state.day.date : isoLocal(new Date()));
+  }
+
+  function musinsaSnapUrl(look){
+    return MUSINSA_SNAP + "?gf=F&seasons=" + lookSeason(look).code;
+  }
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>\"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;" }[c];
+    });
+  }
+
   function renderWeather(day, isToday){
     var w = WMO[day.code] || ["🌡️","—"];
     var big, bigLabel, when;
@@ -680,7 +833,7 @@
       +     '<p class="desc">' + look.desc + '</p>'
       +     '<div class="ext-links">'
       +       '<a class="ext-btn pin" href="https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(look.pinQuery) + '" target="_blank" rel="noopener noreferrer">핀터레스트 실제 코디 ↗</a>'
-      +       '<a class="ext-btn musinsa" href="https://www.musinsa.com/snap/main/recommend" target="_blank" rel="noopener noreferrer">무신사 스냅 ↗</a>'
+      +       '<a class="ext-btn musinsa" href="' + musinsaSnapUrl(look) + '" target="_blank" rel="noopener noreferrer" title="무신사 스냅 · 여성 · ' + lookSeason(look).name + '">무신사 스냅 ↗</a>'
       +     '</div>'
       +   '</div>'
       + '</article>';
@@ -698,7 +851,7 @@
       +     '<div class="tags">' + tags + '</div>'
       +     '<div class="ext-links">'
       +       '<a class="ext-btn pin-light" href="https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(look.pinQuery) + '" target="_blank" rel="noopener noreferrer">핀터레스트 ↗</a>'
-      +       '<a class="ext-btn musinsa-light" href="https://www.musinsa.com/snap/main/recommend" target="_blank" rel="noopener noreferrer">무신사 스냅 ↗</a>'
+      +       '<a class="ext-btn musinsa-light" href="' + musinsaSnapUrl(look) + '" target="_blank" rel="noopener noreferrer" title="무신사 스냅 · 여성 · ' + lookSeason(look).name + '">무신사 스냅 ↗</a>'
       +     '</div>'
       +   '</div>'
       + '</article>';
@@ -750,10 +903,171 @@
         +     '<div class="tempband">' + bandLabel(look) + '</div>'
         +     '<h3>' + look.title + '</h3>'
         +     '<p>' + look.mood + '</p>'
+        +     '<div class="gb-links">'
+        +       '<a href="' + musinsaSnapUrl(look) + '" target="_blank" rel="noopener noreferrer" title="무신사 스냅 · 여성 · ' + lookSeason(look).name + '">무신사 스냅 ↗</a>'
+        +       '<a href="https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(look.pinQuery) + '" target="_blank" rel="noopener noreferrer">핀터레스트 ↗</a>'
+        +     '</div>'
         +   '</div>'
         + '</article>';
     }).join("");
     $("totalCount").textContent = LOOKS.length + " LOOKS";
+  }
+
+  /* ================= 컬러별 코디 검색 ================= */
+  var COLORS = [
+    { key:"black",  label:"블랙",        kw:"블랙",   hex:"#1b1b1d" },
+    { key:"white",  label:"화이트·아이보리", kw:"화이트", hex:"#f4eee2" },
+    { key:"beige",  label:"베이지·카멜",  kw:"베이지", hex:"#d9c2a0" },
+    { key:"grey",   label:"그레이",      kw:"그레이", hex:"#9c9c9c" },
+    { key:"navy",   label:"네이비",      kw:"네이비", hex:"#26324e" },
+    { key:"brown",  label:"브라운",      kw:"브라운", hex:"#7a5237" },
+    { key:"burgundy", label:"버건디·레드", kw:"버건디", hex:"#7d2434" },
+    { key:"denim",  label:"데님",        kw:"데님",   hex:"#51698a" },
+    { key:"olive",  label:"카키·올리브",  kw:"카키",   hex:"#6b6b46" }
+  ];
+  var colorPick = { key:null, kw:"" };
+
+  function renderColorChips(){
+    $("colorChips").innerHTML = COLORS.map(function(c){
+      return '<button type="button" class="cchip" data-key="' + c.key + '" aria-pressed="false">'
+        + '<span class="dotc" style="background:' + c.hex + '" aria-hidden="true"></span>'
+        + c.label
+        + '</button>';
+    }).join("");
+  }
+
+  function colorKeyword(){
+    for (var i = 0; i < COLORS.length; i++){
+      if (COLORS[i].key === colorPick.key) return COLORS[i].kw;
+    }
+    return colorPick.kw;
+  }
+
+  function weatherWord(day){
+    if (day.precip >= 60) return "비 오는 날";
+    if (day.tmin <= -5) return "한파";
+    if (day.tmax - day.tmin >= 8) return "일교차";
+    if (day.tmax >= 27) return "더운 날";
+    return "";
+  }
+
+  function renderColorSearch(day){
+    var box = $("colorResult");
+    if (!box) return;
+    var kw = colorKeyword();
+    var s = monthSeason(day.date);
+    var ww = weatherWord(day);
+
+    var chips = $("colorChips").querySelectorAll(".cchip");
+    for (var i = 0; i < chips.length; i++){
+      chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-key") === colorPick.key ? "true" : "false");
+    }
+
+    var dayName = state.tab === "today" ? "오늘" : "내일";
+    var base = '<b>' + dayName + ' ' + fmtTag(day.date) + ' 기준 · ' + s.name + (ww ? ' · ' + ww : '') + '</b>';
+
+    if (!kw){
+      box.innerHTML = '<p class="cq">' + base + '으로 찾아볼게요. 컬러 칩을 누르거나 키워드를 넣으면 '
+        + '핀터레스트·무신사 검색 링크가 바로 나와요.</p>';
+      return;
+    }
+
+    var q = [s.name, ww, kw, "여자 코디"].filter(function(x){ return !!x; }).join(" ");
+    var pinterest = "https://www.pinterest.com/search/pins/?q=" + encodeURIComponent(q);
+    var snap = MUSINSA_SNAP + "?gf=F&seasons=" + s.code;
+    var store = MUSINSA_SEARCH + "?keyword=" + encodeURIComponent(kw) + "&gf=F";
+
+    box.innerHTML = '<p class="cq">' + base + ' + <i>' + esc(kw) + '</i><br>검색어 <b>“' + esc(q) + '”</b></p>'
+      + '<div class="cres-links">'
+      +   '<a class="pin" href="' + pinterest + '" target="_blank" rel="noopener noreferrer">핀터레스트 코디 ↗</a>'
+      +   '<a class="snap" href="' + snap + '" target="_blank" rel="noopener noreferrer">무신사 스냅 · 여성 ' + s.name + ' ↗</a>'
+      +   '<a class="store" href="' + store + '" target="_blank" rel="noopener noreferrer">무신사 “' + esc(kw) + '” 상품 ↗</a>'
+      + '</div>';
+  }
+
+  function refreshColorSearch(){
+    if (!state.data) return;
+    renderColorSearch(dayAt(state.tab === "today" ? 0 : 1));
+  }
+
+  /* ================= 코디북 최신 코디 (인스타 피드) ================= */
+  var codiData = null;
+
+  function fmtDay(s){
+    if (!s) return "";
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return "";
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+  }
+
+  function loadCodi(){
+    var grid = $("codiGrid");
+    fetch("codibook.json", { cache:"no-cache" }).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(j){
+      if (!j || !j.posts || !j.posts.length) throw new Error("empty");
+      codiData = j;
+      paintCodi(j);
+    }).catch(function(e){
+      console.warn("codibook:", e && e.message);
+      grid.setAttribute("aria-busy", "false");
+      grid.style.display = "block";
+      grid.innerHTML = '<p class="codi-err">코디북 목록을 불러오지 못했어요. 잠시 뒤 새로고침하거나 '
+        + '<a href="https://codibook.net/codi" target="_blank" rel="noopener noreferrer">코디북에서 직접 보기</a>를 눌러 주세요.</p>';
+      $("codiMeta").textContent = "코디북 1페이지";
+    });
+  }
+
+  function paintCodi(j){
+    var grid = $("codiGrid");
+    grid.setAttribute("aria-busy", "false");
+    grid.innerHTML = j.posts.map(function(p, i){
+      return '<button type="button" class="ig" data-i="' + i + '" aria-label="' + esc(p.title) + ' 크게 보기">'
+        + '<img src="' + esc(p.img) + '" alt="' + esc(p.title) + '" width="600" height="600" loading="lazy" decoding="async"'
+        + ' onerror="this.parentNode.classList.add(\'failed\')">'
+        + (p.likes ? '<span class="lk">♥ ' + p.likes + '</span>' : '')
+        + '</button>';
+    }).join("");
+    var d = fmtDay(j.updated_at);
+    $("codiMeta").textContent = "코디북 1페이지 · " + (d ? d + " 기준 " : "") + j.posts.length + "개 코디 · 사진을 누르면 크게 볼 수 있어요";
+    $("codiCount").textContent = j.posts.length + " CODIS";
+  }
+
+  function openCodi(i){
+    if (!codiData || !codiData.posts[i]) return;
+    var p = codiData.posts[i];
+    var items = (p.items || []).slice(0, 6).map(function(it){
+      return '<li><b>' + esc(it.brand) + '</b> ' + esc(it.name) + '</li>';
+    }).join("");
+    var tags = (p.tags || []).slice(0, 8).map(function(t){ return '<span>#' + esc(t) + '</span>'; }).join("");
+    var pinQ = ((p.tags || []).slice(0, 2).join(" ") || p.title || "코디") + " 여자 코디";
+
+    $("codiSheet").innerHTML =
+        '<div class="shot">'
+      +   '<img src="' + esc(p.img_full || p.img) + '" alt="' + esc(p.title) + '" width="900" height="900">'
+      +   '<button type="button" class="x" id="codiClose" aria-label="닫기">✕</button>'
+      + '</div>'
+      + '<div class="sbody">'
+      +   '<h3>' + esc(p.title) + '</h3>'
+      +   '<p class="sby">' + (p.author ? esc(p.author) + ' 님의 코디 · ' : '') + '좋아요 ' + (p.likes || 0) + ' · CODIBOOK</p>'
+      +   (tags ? '<div class="mtags">' + tags + '</div>' : '')
+      +   (items ? '<div class="mitems"><h4>이 코디에 쓰인 아이템</h4><ul>' + items + '</ul></div>' : '')
+      +   '<div class="mgo">'
+      +     '<a class="main" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">코디북 원본 보기 ↗</a>'
+      +     '<a class="sub" href="https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(pinQ) + '" target="_blank" rel="noopener noreferrer">핀터레스트</a>'
+      +   '</div>'
+      + '</div>';
+
+    $("codiModal").classList.add("show");
+    document.body.classList.add("locked");
+    $("codiClose").addEventListener("click", closeCodi);
+  }
+
+  function closeCodi(){
+    $("codiModal").classList.remove("show");
+    document.body.classList.remove("locked");
+    $("codiSheet").innerHTML = "";
   }
 
   function render(){
@@ -777,6 +1091,8 @@
     renderChips(day);
     renderPicks(picks, isToday);
     renderOthers(day, picks);
+    state.day = day;
+    renderColorSearch(day);
 
     $("pickHint").textContent = isWeekend(day.date)
       ? "주말 — 데이트 · 나들이룩 우선"
@@ -810,6 +1126,48 @@
   $("tabTomorrow").addEventListener("click", function(){ selectTab("tomorrow"); });
   $("reshuffle").addEventListener("click", reshuffle);
   $("refresh").addEventListener("click", load);
+
+  /* 컬러 검색 */
+  renderColorChips();
+  $("colorChips").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".cchip") : null;
+    if (!btn) return;
+    var key = btn.getAttribute("data-key");
+    colorPick.key = (colorPick.key === key) ? null : key;
+    colorPick.kw = "";
+    $("colorInput").value = "";
+    refreshColorSearch();
+  });
+  $("colorForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = $("colorInput").value.trim();
+    if (!v){
+      colorPick.key = null; colorPick.kw = "";
+    } else {
+      colorPick.key = null; colorPick.kw = v;
+    }
+    refreshColorSearch();
+  });
+  $("colorInput").addEventListener("input", function(){
+    if ($("colorInput").value.trim() === "" && colorPick.kw){
+      colorPick.kw = "";
+      refreshColorSearch();
+    }
+  });
+
+  /* 코디북 피드 */
+  $("codiGrid").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".ig") : null;
+    if (!btn) return;
+    openCodi(parseInt(btn.getAttribute("data-i"), 10));
+  });
+  $("codiModal").addEventListener("click", function(e){
+    if (e.target === this) closeCodi();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && $("codiModal").classList.contains("show")) closeCodi();
+  });
+  loadCodi();
 
   load();
   // 오래 열어 둔 탭도 30분마다 한 번씩만 조용히 갱신
