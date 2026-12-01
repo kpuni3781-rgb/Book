@@ -946,7 +946,6 @@
   function weatherWord(day){
     if (day.precip >= 60) return "비 오는 날";
     if (day.tmin <= -5) return "한파";
-    if (day.tmax - day.tmin >= 8) return "일교차";
     if (day.tmax >= 27) return "더운 날";
     return "";
   }
@@ -964,10 +963,10 @@
     }
 
     var dayName = state.tab === "today" ? "오늘" : "내일";
-    var base = '<b>' + dayName + ' ' + fmtTag(day.date) + ' 기준 · ' + s.name + (ww ? ' · ' + ww : '') + '</b>';
+    var base = '<b>' + dayName + ' ' + fmtTag(day.date) + ' · ' + s.name + (ww ? ' · ' + ww : '') + '</b>';
 
     if (!kw){
-      box.innerHTML = '<p class="cq">' + base + '으로 찾아볼게요. 컬러 칩을 누르거나 키워드를 넣으면 '
+      box.innerHTML = '<p class="cq">' + base + ' — 이 조건으로 찾아볼게요. 컬러 칩을 누르거나 키워드를 넣으면 '
         + '핀터레스트·무신사 검색 링크가 바로 나와요.</p>';
       return;
     }
