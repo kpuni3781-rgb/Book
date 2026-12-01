@@ -425,7 +425,7 @@
     }
   ];
 
-  var state = { data:null, tab:"today", fallback:false, note:"", updatedAt:null, offset:0 };
+  var state = { data:null, tab:"today", fallback:false, note:"", updatedAt:null, offset:0, lastPicks:null, reshuffleFrom:null };
   var forceOnce = /[?&]fallback=1/.test(location.search);
 
   var $ = function(id){ return document.getElementById(id); };
@@ -707,9 +707,17 @@
   /* 오늘/내일을 함께 계산해 두 날의 PICK 1이 겹치지 않게 함 */
   function renderAllPicks(){
     var t0 = dayAt(0), t1 = dayAt(1);
-    var today = pickPicks(t0, [], null);
-    var avoid = today.map(function(l){ return l.id; });
-    var tomorrow = pickPicks(t1, avoid, avoid[0]);
+    var rf = state.reshuffleFrom;
+
+    var todayAvoid = [], todayHard = null;
+    if (rf && rf.date === t0.date){ todayAvoid = rf.ids; todayHard = rf.main; }
+    var today = pickPicks(t0, todayAvoid, todayHard);
+
+    var tomorrowAvoid = today.map(function(l){ return l.id; });
+    var tomorrowHard = tomorrowAvoid[0];
+    if (rf && rf.date === t1.date){ tomorrowAvoid = rf.ids; tomorrowHard = rf.main; }
+    var tomorrow = pickPicks(t1, tomorrowAvoid, tomorrowHard);
+
     return { today: today, tomorrow: tomorrow };
   }
 
@@ -719,6 +727,7 @@
     var box = $("picks");
     box.className = "fade";
     box.innerHTML = html;
+    state.lastPicks = picks;
     $("pickTitle").textContent = (isToday ? "오늘의" : "내일의") + " 추천 코디";
   }
 
@@ -786,10 +795,14 @@
     window.scrollTo({ top:0, behavior:"smooth" });
   }
 
-  /* 다른 코디 조합 — 시드 오프셋을 올려 같은 날씨 안에서 다시 뽑기 */
+  /* 다른 코디 조합 — 시드 오프셋을 올리고, 방금 본 조합은 피해서 다시 뽑기 */
   function reshuffle(){
+    var day = dayAt(state.tab === "today" ? 0 : 1);
+    var prev = state.lastPicks || [];
     state.offset = (state.offset + 1) % 97;
-    if (!state.data) return;
+    state.reshuffleFrom = prev.length
+      ? { date: day.date, ids: prev.map(function(l){ return l.id; }), main: prev[0].id }
+      : null;
     render();
   }
 
