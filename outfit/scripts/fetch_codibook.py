@@ -33,6 +33,8 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 import urllib.request
@@ -45,23 +47,103 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 # 한국어·대한민국 기준으로 응답 받기 위한 쿠키
 COOKIE = "locale=ko; country=KR"
 
+_pw_browser = None
+_pw_ctx = None
+_pw_instance = None
+
+
+def _get_via_urllib(url, timeout=25):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Cookie": COOKIE,
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def _get_via_curl(url, timeout=25):
+    if not shutil.which("curl"):
+        raise RuntimeError("curl 없음")
+    cmd = [
+        "curl", "-fsSL", "--max-time", str(timeout),
+        "-A", UA,
+        "-H", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "-H", "Accept-Language: ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+        "-H", f"Cookie: {COOKIE}",
+        url,
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 5)
+    if res.returncode != 0 or not res.stdout:
+        raise RuntimeError(f"curl 실패({res.returncode}): {res.stderr.strip()}")
+    return res.stdout
+
+
+def _ensure_playwright_page():
+    global _pw_browser, _pw_ctx, _pw_instance
+    if _pw_ctx is not None:
+        return _pw_ctx
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "playwright"], check=True)
+        subprocess.run([sys.executable, "-m", "playwright", "install", "chromium"], check=True)
+        from playwright.sync_api import sync_playwright
+    _pw_instance = sync_playwright().start()
+    _pw_browser = _pw_instance.chromium.launch(headless=True)
+    _pw_ctx = _pw_browser.new_context(
+        user_agent=UA,
+        locale="ko-KR",
+        extra_http_headers={"Accept-Language": "ko-KR,ko;q=0.9"},
+    )
+    _pw_ctx.add_cookies([
+        {"name": "locale", "value": "ko", "domain": ".codibook.net", "path": "/"},
+        {"name": "country", "value": "KR", "domain": ".codibook.net", "path": "/"},
+    ])
+    return _pw_ctx
+
+
+def _get_via_playwright(url, timeout=30):
+    ctx = _ensure_playwright_page()
+    page = ctx.new_page()
+    try:
+        resp = page.goto(url, wait_until="domcontentloaded", timeout=timeout * 1000)
+        if resp and resp.status >= 400:
+            # WAF JS 챌린지가 있으면 잠깐 대기 후 재확인
+            page.wait_for_timeout(3000)
+        return page.content()
+    finally:
+        page.close()
+
+
+_use_playwright = False
+
 
 def get(url, retries=3, timeout=25):
+    global _use_playwright
+    if _use_playwright:
+        return _get_via_playwright(url, timeout=timeout)
     last = None
     for attempt in range(retries):
         try:
-            req = urllib.request.Request(url, headers={
-                "User-Agent": UA,
-                "Accept": "text/html,application/xhtml+xml",
-                "Accept-Language": "ko-KR,ko;q=0.9",
-                "Cookie": COOKIE,
-            })
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                raw = r.read()
-            return raw.decode("utf-8", "replace")
+            return _get_via_urllib(url, timeout=timeout)
         except Exception as e:  # noqa: BLE001
             last = e
+            if attempt == 0:
+                try:
+                    return _get_via_curl(url, timeout=timeout)
+                except Exception:  # noqa: BLE001
+                    pass
             time.sleep(1.5 * (attempt + 1))
+    # urllib·curl 모두 실패하면 브라우저(Playwright)로 전환
+    try:
+        html_text = _get_via_playwright(url, timeout=timeout)
+        if html_text and "codi" in html_text:
+            _use_playwright = True
+            return html_text
+    except Exception as pe:  # noqa: BLE001
+        last = f"{last} / playwright: {pe}"
     raise RuntimeError("GET 실패 %s: %s" % (url, last))
 
 
