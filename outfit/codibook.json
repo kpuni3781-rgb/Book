@@ -1,8 +1,91 @@
 {
-  "updated_at": "2026-12-04T06:04:06+09:00",
+  "updated_at": "2026-12-05T06:06:04+09:00",
   "source": "https://codibook.net/codi",
   "count": 24,
   "posts": [
+    {
+      "id": "8777438",
+      "url": "https://codibook.net/codi/8777438",
+      "title": "針織衫,肩背包 코디",
+      "tags": [
+        "針織衫",
+        "肩背包"
+      ],
+      "author": "kathy",
+      "likes": 7,
+      "img": "https://i3.codibook.net/files/1984051349282/0f82a698ed9c4267/2111806358.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984051349282/0f82a698ed9c4267/1211410356.jpg",
+      "items": [
+        {
+          "brand": "DAILYJOU",
+          "name": "스템 데미지 로우라이즈 세미부츠컷 데님 팬츠"
+        },
+        {
+          "brand": "MAENIQUE",
+          "name": "레딧 스웨이드 포켓 벨트"
+        },
+        {
+          "brand": "HOLLY",
+          "name": "이태리 스웨이드 마도로스 헌팅캡"
+        }
+      ]
+    },
+    {
+      "id": "8777436",
+      "url": "https://codibook.net/codi/8777436",
+      "title": "針織衫,肩背包,迷你短洋裝 코디",
+      "tags": [
+        "針織衫",
+        "肩背包",
+        "迷你短洋裝"
+      ],
+      "author": "kathy",
+      "likes": 7,
+      "img": "https://i3.codibook.net/files/1984051349568/b57e48d43e817317/1281262063.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984051349568/b57e48d43e817317/1347788645.jpg",
+      "items": [
+        {
+          "brand": "peachmode",
+          "name": "레아브 하이웨스트 마이크로 골지 펜던트 A라인 니트 반바지, 숏팬츠"
+        },
+        {
+          "brand": "binary01",
+          "name": "카에드 레이스 니트티셔츠"
+        },
+        {
+          "brand": "JASMINBELL",
+          "name": "네피 테디퍼 하이넥 사선 무스탕 자켓"
+        }
+      ]
+    },
+    {
+      "id": "8777388",
+      "url": "https://codibook.net/codi/8777388",
+      "title": "ShortPants,자켓,LongSleeve 코디",
+      "tags": [
+        "shortpants",
+        "jacket",
+        "longsleeve"
+      ],
+      "author": "alex",
+      "likes": 1,
+      "img": "https://i3.codibook.net/files/1984051310336/42370002b62152f4/2069639115.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984051310336/42370002b62152f4/167310681.jpg",
+      "items": [
+        {
+          "brand": "wonderwonder",
+          "name": "칸노 벨벳 워싱 숏 팬츠"
+        },
+        {
+          "brand": "wonderwonder",
+          "name": "크페 밍크 퍼 자켓"
+        },
+        {
+          "brand": "wonderwonder",
+          "name": "리엣 브이 레이스 긴팔 티셔츠"
+        }
+      ]
+    },
     {
       "id": "8777207",
       "url": "https://codibook.net/codi/8777207",
@@ -69,7 +152,7 @@
         "패딩"
       ],
       "author": "지맹꽁",
-      "likes": 5,
+      "likes": 6,
       "img": "https://i3.codibook.net/files/1984051142143/ba6ac6f89258c30a/736752995.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051142143/ba6ac6f89258c30a/124425497.jpg",
       "items": [
@@ -153,7 +236,7 @@
         "부츠"
       ],
       "author": "kokomo",
-      "likes": 8,
+      "likes": 9,
       "img": "https://i3.codibook.net/files/1984050924862/06aeb187c611c2/212750871.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050924862/06aeb187c611c2/78406604.jpg",
       "items": [
@@ -181,7 +264,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 7,
+      "likes": 8,
       "img": "https://i3.codibook.net/files/1984050916558/1840a1c9c2be9d8d/656841091.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050916558/1840a1c9c2be9d8d/236296011.jpg",
       "items": [
@@ -209,7 +292,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 30,
+      "likes": 32,
       "img": "https://i3.codibook.net/files/198405061523/e8d6dcee5e0f4499/1843715563.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/198405061523/e8d6dcee5e0f4499/652193914.jpg",
       "items": [
@@ -237,7 +320,7 @@
         "longsleeve"
       ],
       "author": "alex",
-      "likes": 7,
+      "likes": 8,
       "img": "https://i3.codibook.net/files/1984050584333/1d3bc48e94cf010e/110432203.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050584333/1d3bc48e94cf010e/754131462.jpg",
       "items": [
@@ -265,7 +348,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 21,
+      "likes": 22,
       "img": "https://i3.codibook.net/files/1984050518474/01bb501b708883d3/1027168788.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050518474/01bb501b708883d3/2048824178.jpg",
       "items": [
@@ -293,7 +376,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 21,
+      "likes": 23,
       "img": "https://i3.codibook.net/files/1984050416794/7129d1392d09d657/1482289033.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050416794/7129d1392d09d657/1110061391.jpg",
       "items": [
@@ -321,7 +404,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 26,
+      "likes": 29,
       "img": "https://i3.codibook.net/files/1984050415763/4aa2a9fcd7bfed7b/1705816500.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050415763/4aa2a9fcd7bfed7b/1840652729.jpg",
       "items": [
@@ -351,7 +434,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 25,
+      "likes": 26,
       "img": "https://i3.codibook.net/files/1984050352380/40765a6fbddaa48c/894969890.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050352380/40765a6fbddaa48c/1291182126.jpg",
       "items": [
@@ -382,7 +465,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 18,
+      "likes": 19,
       "img": "https://i3.codibook.net/files/198405047118/03fcf7277ff0ed32/1938512189.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/198405047118/03fcf7277ff0ed32/955130475.jpg",
       "items": [
@@ -412,7 +495,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 34,
+      "likes": 38,
       "img": "https://i3.codibook.net/files/1984050256106/a501ea0f47d92e40/482528289.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050256106/a501ea0f47d92e40/395877643.jpg",
       "items": [
@@ -440,7 +523,7 @@
         "配飾"
       ],
       "author": "kathy",
-      "likes": 29,
+      "likes": 31,
       "img": "https://i3.codibook.net/files/1984050356325/921606dbf160ffc9/174067826.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050356325/921606dbf160ffc9/2087256137.jpg",
       "items": [
@@ -470,7 +553,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 22,
+      "likes": 24,
       "img": "https://i3.codibook.net/files/1984050256002/51779856fb9dbf75/1014635422.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050256002/51779856fb9dbf75/1722051101.jpg",
       "items": [
@@ -498,7 +581,7 @@
         "Zip-up"
       ],
       "author": "alex",
-      "likes": 11,
+      "likes": 12,
       "img": "https://i3.codibook.net/files/1984050220304/f3939e0aee850835/2001447989.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050220304/f3939e0aee850835/1509749826.jpg",
       "items": [
@@ -582,7 +665,7 @@
         "ShoulderBags"
       ],
       "author": "alex",
-      "likes": 15,
+      "likes": 18,
       "img": "https://i3.codibook.net/files/1984050219640/7ae56dd281901cd3/300250522.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050219640/7ae56dd281901cd3/1531706746.jpg",
       "items": [
@@ -597,90 +680,6 @@
         {
           "brand": "HOLLY",
           "name": "4col 모먼트 빈티지 빅포켓 레더 숄더백"
-        }
-      ]
-    },
-    {
-      "id": "8776180",
-      "url": "https://codibook.net/codi/8776180",
-      "title": "팬츠,자켓,heels 코디",
-      "tags": [
-        "pants",
-        "jacket",
-        "heels"
-      ],
-      "author": "alex",
-      "likes": 19,
-      "img": "https://i3.codibook.net/files/1984042916348/16a4bd7ded464b93/1002469215.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984042916348/16a4bd7ded464b93/1045727324.jpg",
-      "items": [
-        {
-          "brand": "modimood",
-          "name": "프리미엄 세미 부츠컷 팬츠 - 4color"
-        },
-        {
-          "brand": "classic blanc",
-          "name": "그릴 나폴레옹 더블버튼 가을 봄 집업 자켓"
-        },
-        {
-          "brand": "HOLLY",
-          "name": "4col 모먼트 빈티지 빅포켓 레더 숄더백"
-        }
-      ]
-    },
-    {
-      "id": "8776179",
-      "url": "https://codibook.net/codi/8776179",
-      "title": "니트,민소매,ShortPants 코디",
-      "tags": [
-        "shortpants",
-        "sleeveless",
-        "Knitwears"
-      ],
-      "author": "alex",
-      "likes": 15,
-      "img": "https://i3.codibook.net/files/1984042916231/984841cdd7a3cf6e/116117954.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984042916231/984841cdd7a3cf6e/597305877.jpg",
-      "items": [
-        {
-          "brand": "sugar powder",
-          "name": "포레나 딥브이넥 여리핏 울니트 - 5color"
-        },
-        {
-          "brand": "binary01",
-          "name": "쿠센 레이스 나시"
-        },
-        {
-          "brand": "classic blanc",
-          "name": "바빈 가을 겨울 소프트 모직 숏팬츠 반바지"
-        }
-      ]
-    },
-    {
-      "id": "8776178",
-      "url": "https://codibook.net/codi/8776178",
-      "title": "팬츠,자켓,boots 코디",
-      "tags": [
-        "pants",
-        "boots",
-        "jacket"
-      ],
-      "author": "alex",
-      "likes": 7,
-      "img": "https://i3.codibook.net/files/1984042916099/e9230a2864eaf3ce/764450160.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984042916099/e9230a2864eaf3ce/1719916124.jpg",
-      "items": [
-        {
-          "brand": "JASMINBELL",
-          "name": "스모어 허리 밴딩 롱와이드 하이웨스트 트레이닝 와이드 팬츠 (기모 X)"
-        },
-        {
-          "brand": "Dayroze",
-          "name": "버닝 루즈핏 퍼 야상 점퍼 (4color)"
-        },
-        {
-          "brand": "MAENIQUE",
-          "name": "웨프트 버클 앵클 숏 부츠"
         }
       ]
     }
