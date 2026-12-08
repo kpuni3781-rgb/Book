@@ -1,8 +1,92 @@
 {
-  "updated_at": "2026-12-08T06:07:34+09:00",
+  "updated_at": "2026-12-08T16:07:06+09:00",
   "source": "https://codibook.net/codi",
   "count": 24,
   "posts": [
+    {
+      "id": "8777775",
+      "url": "https://codibook.net/codi/8777775",
+      "title": "데님,자켓,니트 코디",
+      "tags": [
+        "니트",
+        "데님",
+        "자켓"
+      ],
+      "author": "kokomo",
+      "likes": 0,
+      "img": "https://i3.codibook.net/files/1984051724105/6e8dbaa52e43da/300323266.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984051724105/6e8dbaa52e43da/1507460258.jpg",
+      "items": [
+        {
+          "brand": "modimood",
+          "name": "겨울기획 고능한 부츠컷 팬츠-3color"
+        },
+        {
+          "brand": "DAILYJOU",
+          "name": "미겐 벨벳 스터드 퍼 무스탕 자켓"
+        },
+        {
+          "brand": "JASMINBELL",
+          "name": "쥬피 레이스 브이넥 슬림 니트"
+        }
+      ]
+    },
+    {
+      "id": "8777774",
+      "url": "https://codibook.net/codi/8777774",
+      "title": "데님,코트,벨트 코디",
+      "tags": [
+        "데님",
+        "코트",
+        "벨트"
+      ],
+      "author": "kokomo",
+      "likes": 0,
+      "img": "https://i3.codibook.net/files/1984051723488/8f36484c713b5c/932962403.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984051723488/8f36484c713b5c/115288534.jpg",
+      "items": [
+        {
+          "brand": "modimood",
+          "name": "겨울기획 고능한 부츠컷 팬츠-3color"
+        },
+        {
+          "brand": "modimood",
+          "name": "MOMU 라인 퍼 무스탕 코트 -2color"
+        },
+        {
+          "brand": "DAILYJOU",
+          "name": "치온 베이직 버클 레더 벨트"
+        }
+      ]
+    },
+    {
+      "id": "8777773",
+      "url": "https://codibook.net/codi/8777773",
+      "title": "긴팔티,반바지,코트 코디",
+      "tags": [
+        "반바지",
+        "코트",
+        "긴팔티"
+      ],
+      "author": "kokomo",
+      "likes": 1,
+      "img": "https://i3.codibook.net/files/1984051717814/2edcab8292f2cd/1246666399.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984051717814/2edcab8292f2cd/204976030.jpg",
+      "items": [
+        {
+          "brand": "modimood",
+          "name": "MOMUBASIC 나그랑 세미 굴림 라인 긴팔 기모 라운드넥 티셔츠 - 4color"
+        },
+        {
+          "brand": "modimood",
+          "name": "로우라이즈 모직 숏 팬츠 - 3color"
+        },
+        {
+          "brand": "modimood",
+          "name": "포델 하이넥 퍼 하프 코트 - 4color"
+        }
+      ]
+    },
     {
       "id": "8777438",
       "url": "https://codibook.net/codi/8777438",
@@ -12,7 +96,7 @@
         "肩背包"
       ],
       "author": "kathy",
-      "likes": 12,
+      "likes": 13,
       "img": "https://i3.codibook.net/files/1984051349282/0f82a698ed9c4267/2111806358.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051349282/0f82a698ed9c4267/1211410356.jpg",
       "items": [
@@ -68,7 +152,7 @@
         "longsleeve"
       ],
       "author": "alex",
-      "likes": 8,
+      "likes": 14,
       "img": "https://i3.codibook.net/files/1984051310336/42370002b62152f4/2069639115.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051310336/42370002b62152f4/167310681.jpg",
       "items": [
@@ -96,7 +180,7 @@
         "코트"
       ],
       "author": "지맹꽁",
-      "likes": 13,
+      "likes": 16,
       "img": "https://i3.codibook.net/files/1984051142621/d3b488b0d1494b45/136056703.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051142621/d3b488b0d1494b45/1113257005.jpg",
       "items": [
@@ -124,7 +208,7 @@
         "패딩"
       ],
       "author": "지맹꽁",
-      "likes": 10,
+      "likes": 11,
       "img": "https://i3.codibook.net/files/1984051142143/ba6ac6f89258c30a/736752995.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051142143/ba6ac6f89258c30a/124425497.jpg",
       "items": [
@@ -152,7 +236,7 @@
         "집업&점퍼"
       ],
       "author": "kokomo",
-      "likes": 2,
+      "likes": 3,
       "img": "https://i3.codibook.net/files/1984051121940/0402a9224ecb79/1083140527.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051121940/0402a9224ecb79/1277012486.jpg",
       "items": [
@@ -208,7 +292,7 @@
         "부츠"
       ],
       "author": "kokomo",
-      "likes": 17,
+      "likes": 22,
       "img": "https://i3.codibook.net/files/1984050924862/06aeb187c611c2/212750871.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050924862/06aeb187c611c2/78406604.jpg",
       "items": [
@@ -236,7 +320,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 12,
+      "likes": 15,
       "img": "https://i3.codibook.net/files/1984050916558/1840a1c9c2be9d8d/656841091.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050916558/1840a1c9c2be9d8d/236296011.jpg",
       "items": [
@@ -264,7 +348,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 38,
+      "likes": 39,
       "img": "https://i3.codibook.net/files/198405061523/e8d6dcee5e0f4499/1843715563.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/198405061523/e8d6dcee5e0f4499/652193914.jpg",
       "items": [
@@ -292,7 +376,7 @@
         "longsleeve"
       ],
       "author": "alex",
-      "likes": 11,
+      "likes": 13,
       "img": "https://i3.codibook.net/files/1984050584333/1d3bc48e94cf010e/110432203.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050584333/1d3bc48e94cf010e/754131462.jpg",
       "items": [
@@ -320,7 +404,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 30,
+      "likes": 32,
       "img": "https://i3.codibook.net/files/1984050518474/01bb501b708883d3/1027168788.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050518474/01bb501b708883d3/2048824178.jpg",
       "items": [
@@ -348,7 +432,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 28,
+      "likes": 29,
       "img": "https://i3.codibook.net/files/1984050416794/7129d1392d09d657/1482289033.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050416794/7129d1392d09d657/1110061391.jpg",
       "items": [
@@ -376,7 +460,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 33,
+      "likes": 35,
       "img": "https://i3.codibook.net/files/1984050415763/4aa2a9fcd7bfed7b/1705816500.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050415763/4aa2a9fcd7bfed7b/1840652729.jpg",
       "items": [
@@ -406,7 +490,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 29,
+      "likes": 32,
       "img": "https://i3.codibook.net/files/1984050352380/40765a6fbddaa48c/894969890.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050352380/40765a6fbddaa48c/1291182126.jpg",
       "items": [
@@ -525,7 +609,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 28,
+      "likes": 29,
       "img": "https://i3.codibook.net/files/1984050256002/51779856fb9dbf75/1014635422.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050256002/51779856fb9dbf75/1722051101.jpg",
       "items": [
@@ -596,90 +680,6 @@
         {
           "brand": "thepink",
           "name": "크한 슬림핏 레이어드 스냅 버튼 긴팔티 (2color)"
-        }
-      ]
-    },
-    {
-      "id": "8776458",
-      "url": "https://codibook.net/codi/8776458",
-      "title": "팬츠,PufferJacket,boots 코디",
-      "tags": [
-        "pants",
-        "boots",
-        "pufferjacket"
-      ],
-      "author": "alex",
-      "likes": 8,
-      "img": "https://i3.codibook.net/files/1984050219683/074b0cb50721e822/224489090.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984050219683/074b0cb50721e822/224345347.jpg",
-      "items": [
-        {
-          "brand": "modimood",
-          "name": "기획 에이포 사이드 핀턱 트레이닝 팬츠-5color (기모X)"
-        },
-        {
-          "brand": "SOMEPLACE",
-          "name": "리버시블 윈터 소프트 퀄팅 하이넥 배색 지퍼 포인트 오버핏 집업 패딩 자켓"
-        },
-        {
-          "brand": "HOLLY",
-          "name": "5cm* 태브 양털 버클 롱 어그 부츠"
-        }
-      ]
-    },
-    {
-      "id": "8776457",
-      "url": "https://codibook.net/codi/8776457",
-      "title": "청바지,니트,ShoulderBags 코디",
-      "tags": [
-        "jeans",
-        "Knitwears",
-        "ShoulderBags"
-      ],
-      "author": "alex",
-      "likes": 19,
-      "img": "https://i3.codibook.net/files/1984050219640/7ae56dd281901cd3/300250522.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984050219640/7ae56dd281901cd3/1531706746.jpg",
-      "items": [
-        {
-          "brand": "binary01",
-          "name": "페릴 부츠컷 데님팬츠"
-        },
-        {
-          "brand": "classic blanc",
-          "name": "아이번 딥브이넥 버튼 가을 봄 루즈핏 긴팔 니트"
-        },
-        {
-          "brand": "HOLLY",
-          "name": "4col 모먼트 빈티지 빅포켓 레더 숄더백"
-        }
-      ]
-    },
-    {
-      "id": "8776180",
-      "url": "https://codibook.net/codi/8776180",
-      "title": "팬츠,자켓,heels 코디",
-      "tags": [
-        "pants",
-        "jacket",
-        "heels"
-      ],
-      "author": "alex",
-      "likes": 21,
-      "img": "https://i3.codibook.net/files/1984042916348/16a4bd7ded464b93/1002469215.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984042916348/16a4bd7ded464b93/1045727324.jpg",
-      "items": [
-        {
-          "brand": "modimood",
-          "name": "프리미엄 세미 부츠컷 팬츠 - 4color"
-        },
-        {
-          "brand": "classic blanc",
-          "name": "그릴 나폴레옹 더블버튼 가을 봄 집업 자켓"
-        },
-        {
-          "brand": "HOLLY",
-          "name": "4col 모먼트 빈티지 빅포켓 레더 숄더백"
         }
       ]
     }
