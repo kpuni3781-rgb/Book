@@ -1,8 +1,36 @@
 {
-  "updated_at": "2026-12-09T06:03:53+09:00",
+  "updated_at": "2026-12-09T14:41:41+09:00",
   "source": "https://codibook.net/codi",
   "count": 24,
   "posts": [
+    {
+      "id": "8777825",
+      "url": "https://codibook.net/codi/8777825",
+      "title": "팬츠,자켓,긴팔티 코디",
+      "tags": [
+        "팬츠",
+        "자켓",
+        "긴팔티"
+      ],
+      "author": "kokomo",
+      "likes": 0,
+      "img": "https://i3.codibook.net/files/1984051819924/3b66643d181f6b/318009613.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984051819924/3b66643d181f6b/933560704.jpg",
+      "items": [
+        {
+          "brand": "sugar powder",
+          "name": "폴드 사이드절개 벌룬 와이드 트레이닝 팬츠 (기모x)"
+        },
+        {
+          "brand": "DAILYJOU",
+          "name": "미겐 벨벳 스터드 퍼 무스탕 자켓"
+        },
+        {
+          "brand": "DAILYJOU",
+          "name": "델트 기모 베이직 딥브이넥 긴소매 티셔츠"
+        }
+      ]
+    },
     {
       "id": "8777785",
       "url": "https://codibook.net/codi/8777785",
@@ -13,7 +41,7 @@
         "가디건&베스트"
       ],
       "author": "kokomo",
-      "likes": 4,
+      "likes": 6,
       "img": "https://i3.codibook.net/files/1984051736188/90efaa4109d81c/1642534136.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051736188/90efaa4109d81c/2139470765.jpg",
       "items": [
@@ -41,7 +69,7 @@
         "코트"
       ],
       "author": "kokomo",
-      "likes": 3,
+      "likes": 5,
       "img": "https://i3.codibook.net/files/1984051728849/f2f528ed237a76/1498088612.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051728849/f2f528ed237a76/1431257496.jpg",
       "items": [
@@ -69,7 +97,7 @@
         "가디건&베스트"
       ],
       "author": "kokomo",
-      "likes": 4,
+      "likes": 5,
       "img": "https://i3.codibook.net/files/1984051726544/8b50d41bad913e/311374269.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051726544/8b50d41bad913e/2021301824.jpg",
       "items": [
@@ -97,7 +125,7 @@
         "가디건&베스트"
       ],
       "author": "kokomo",
-      "likes": 4,
+      "likes": 7,
       "img": "https://i3.codibook.net/files/1984051725912/7b2fa8cd927461/1760960497.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051725912/7b2fa8cd927461/897563086.jpg",
       "items": [
@@ -125,7 +153,7 @@
         "자켓"
       ],
       "author": "kokomo",
-      "likes": 2,
+      "likes": 3,
       "img": "https://i3.codibook.net/files/1984051724105/6e8dbaa52e43da/300323266.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051724105/6e8dbaa52e43da/1507460258.jpg",
       "items": [
@@ -209,7 +237,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 6,
+      "likes": 7,
       "img": "https://i3.codibook.net/files/1984051716938/0229b5da61245f2e/1601165416.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051716939/05267dd9ac7b87bf/1734964117.jpg",
       "items": [
@@ -292,7 +320,7 @@
         "肩背包"
       ],
       "author": "kathy",
-      "likes": 20,
+      "likes": 21,
       "img": "https://i3.codibook.net/files/1984051349282/0f82a698ed9c4267/2111806358.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051349282/0f82a698ed9c4267/1211410356.jpg",
       "items": [
@@ -488,7 +516,7 @@
         "부츠"
       ],
       "author": "kokomo",
-      "likes": 24,
+      "likes": 25,
       "img": "https://i3.codibook.net/files/1984050924862/06aeb187c611c2/212750871.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050924862/06aeb187c611c2/78406604.jpg",
       "items": [
@@ -516,7 +544,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 16,
+      "likes": 17,
       "img": "https://i3.codibook.net/files/1984050916558/1840a1c9c2be9d8d/656841091.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984050916558/1840a1c9c2be9d8d/236296011.jpg",
       "items": [
@@ -643,34 +671,6 @@
         {
           "brand": "sugar powder",
           "name": "수지 모헤어 레이스 레이어드 브이넥 루즈핏 니트 - 4color"
-        }
-      ]
-    },
-    {
-      "id": "8776622",
-      "url": "https://codibook.net/codi/8776622",
-      "title": "코트,ShortPants,knitwears 코디",
-      "tags": [
-        "shortpants",
-        "coat",
-        "Knitwears"
-      ],
-      "author": "alex",
-      "likes": 35,
-      "img": "https://i3.codibook.net/files/1984050415763/4aa2a9fcd7bfed7b/1705816500.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984050415763/4aa2a9fcd7bfed7b/1840652729.jpg",
-      "items": [
-        {
-          "brand": "classic blanc",
-          "name": "파리지앵 하이넥 허리끈 겨울 울 헤어 하프 코트"
-        },
-        {
-          "brand": "Dayroze",
-          "name": "폰즈 로우라이즈 숏팬츠 반바지 (3color)"
-        },
-        {
-          "brand": "JASMINBELL",
-          "name": "러스티 브이넥 아크릴 소매 패치 포인트 도톰 긴팔 니트"
         }
       ]
     }
