@@ -1,8 +1,158 @@
 {
-  "updated_at": "2026-12-12T06:07:50+09:00",
+  "updated_at": "2026-12-13T06:06:36+09:00",
   "source": "https://codibook.net/codi",
   "count": 24,
   "posts": [
+    {
+      "id": "8778146",
+      "url": "https://codibook.net/codi/8778146",
+      "title": "肩背包,冬日,迷你短洋裝,配飾,項鍊,套裝 코디",
+      "tags": [
+        "套裝",
+        "肩背包",
+        "配飾",
+        "迷你短洋裝",
+        "項鍊",
+        "冬日"
+      ],
+      "author": "kathy",
+      "likes": 6,
+      "img": "https://i3.codibook.net/files/1984052158847/237caa0b33c85a9d/392731884.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984052158847/237caa0b33c85a9d/1764207229.jpg",
+      "items": [
+        {
+          "brand": "DAILYJOU",
+          "name": "아일렌 기모 롱 슬림 브이넥 긴소매 티셔츠"
+        },
+        {
+          "brand": "Dayroze",
+          "name": "포니 앙고라 퍼 가디건 (3color)"
+        },
+        {
+          "brand": "JASMINBELL",
+          "name": "푸키 코듀로이 단추 마도로스"
+        }
+      ]
+    },
+    {
+      "id": "8778145",
+      "url": "https://codibook.net/codi/8778145",
+      "title": "肩背包,拉鍊外套,套裝,配飾,冬日 코디",
+      "tags": [
+        "套裝",
+        "肩背包",
+        "配飾",
+        "拉鍊外套",
+        "冬日"
+      ],
+      "author": "kathy",
+      "likes": 6,
+      "img": "https://i3.codibook.net/files/1984052144723/f8c0d4e7cabb98dc/1486002164.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984052144723/f8c0d4e7cabb98dc/63309036.jpg",
+      "items": [
+        {
+          "brand": "JASMINBELL",
+          "name": "기모안감 릴프 기모 슬림 부츠컷 롱 트레이닝 팬츠"
+        },
+        {
+          "brand": "JASMINBELL",
+          "name": "브튼 리버시블 후드 패딩"
+        },
+        {
+          "brand": "MUCENT",
+          "name": "VINTAGE WASHING APPLIQUE BALL CAP (14COLOR) 빈티지 워싱 아플리케 볼캡 (14컬러)"
+        }
+      ]
+    },
+    {
+      "id": "8778144",
+      "url": "https://codibook.net/codi/8778144",
+      "title": "肩背包,迷你短洋裝,配飾,冬日 코디",
+      "tags": [
+        "肩背包",
+        "配飾",
+        "迷你短洋裝",
+        "冬日"
+      ],
+      "author": "kathy",
+      "likes": 7,
+      "img": "https://i3.codibook.net/files/1984052144402/e042d5c447fbdf63/1115873420.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984052144402/e042d5c447fbdf63/974914250.jpg",
+      "items": [
+        {
+          "brand": "kim9hope",
+          "name": "유바리 버튼 반팔 CD"
+        },
+        {
+          "brand": "binary01",
+          "name": "코아티 타이 미디스커트"
+        },
+        {
+          "brand": "AAKE",
+          "name": "EYELET WIDE SHOULDER BAG (3color)"
+        }
+      ]
+    },
+    {
+      "id": "8778143",
+      "url": "https://codibook.net/codi/8778143",
+      "title": "冬天,冬日,肩背包,配飾,長袖上衣 코디",
+      "tags": [
+        "冬天",
+        "肩背包",
+        "長袖上衣",
+        "配飾",
+        "冬日"
+      ],
+      "author": "kathy",
+      "likes": 6,
+      "img": "https://i3.codibook.net/files/1984052158721/874124617e187162/917944320.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984052158721/874124617e187162/1844004480.jpg",
+      "items": [
+        {
+          "brand": "HOLLY",
+          "name": "(기본,롱) made 이브 기모 워싱 부츠컷 데님 - s,m,l"
+        },
+        {
+          "brand": "DAILYJOU",
+          "name": "치온 베이직 버클 레더 벨트"
+        },
+        {
+          "brand": "binary01",
+          "name": "레쏘 스퀘어넥 버튼 니트"
+        }
+      ]
+    },
+    {
+      "id": "8778128",
+      "url": "https://codibook.net/codi/8778128",
+      "title": "冬天,冬日,肩背包,配飾,長袖上衣 코디",
+      "tags": [
+        "冬天",
+        "肩背包",
+        "長袖上衣",
+        "配飾",
+        "冬日"
+      ],
+      "author": "kathy",
+      "likes": 7,
+      "img": "https://i3.codibook.net/files/1984052151050/adf009f1e23f55b7/523153910.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984052151050/adf009f1e23f55b7/1329931859.jpg",
+      "items": [
+        {
+          "brand": "binary01",
+          "name": "비에트 퍼 벨트"
+        },
+        {
+          "brand": "kim9hope",
+          "name": "모리 # 다이어리 SK"
+        },
+        {
+          "brand": "wonderwonder",
+          "name": "리암 플라워 긴팔 티셔츠"
+        }
+      ]
+    },
     {
       "id": "8777894",
       "url": "https://codibook.net/codi/8777894",
@@ -13,7 +163,7 @@
         "longsleeve"
       ],
       "author": "alex",
-      "likes": 4,
+      "likes": 5,
       "img": "https://i3.codibook.net/files/1984051920517/ed3cf008b25552f5/985284002.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051920517/ed3cf008b25552f5/1240895215.jpg",
       "items": [
@@ -41,7 +191,7 @@
         "긴팔티"
       ],
       "author": "kokomo",
-      "likes": 6,
+      "likes": 12,
       "img": "https://i3.codibook.net/files/1984051826151/a9fc678b0fc25c/1999316368.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051826151/a9fc678b0fc25c/1592860400.jpg",
       "items": [
@@ -69,7 +219,7 @@
         "긴팔티"
       ],
       "author": "kokomo",
-      "likes": 8,
+      "likes": 10,
       "img": "https://i3.codibook.net/files/1984051825717/20140db5a1b9c8/940728835.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051825717/20140db5a1b9c8/444201617.jpg",
       "items": [
@@ -209,7 +359,7 @@
         "가디건&베스트"
       ],
       "author": "kokomo",
-      "likes": 17,
+      "likes": 19,
       "img": "https://i3.codibook.net/files/1984051921934/0056eb3c7c6b3d/2072541654.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051921934/0056eb3c7c6b3d/120128784.jpg",
       "items": [
@@ -265,7 +415,7 @@
         "가디건&베스트"
       ],
       "author": "kokomo",
-      "likes": 10,
+      "likes": 12,
       "img": "https://i3.codibook.net/files/1984051726544/8b50d41bad913e/311374269.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051726544/8b50d41bad913e/2021301824.jpg",
       "items": [
@@ -377,7 +527,7 @@
         "긴팔티"
       ],
       "author": "kokomo",
-      "likes": 7,
+      "likes": 9,
       "img": "https://i3.codibook.net/files/1984051717814/2edcab8292f2cd/1246666399.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051717814/2edcab8292f2cd/204976030.jpg",
       "items": [
@@ -405,7 +555,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 11,
+      "likes": 12,
       "img": "https://i3.codibook.net/files/1984051716938/0229b5da61245f2e/1601165416.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051716939/05267dd9ac7b87bf/1734964117.jpg",
       "items": [
@@ -531,146 +681,6 @@
         {
           "brand": "JASMINBELL",
           "name": "네피 테디퍼 하이넥 사선 무스탕 자켓"
-        }
-      ]
-    },
-    {
-      "id": "8777388",
-      "url": "https://codibook.net/codi/8777388",
-      "title": "ShortPants,자켓,LongSleeve 코디",
-      "tags": [
-        "shortpants",
-        "jacket",
-        "longsleeve"
-      ],
-      "author": "alex",
-      "likes": 23,
-      "img": "https://i3.codibook.net/files/1984051310336/42370002b62152f4/2069639115.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984051310336/42370002b62152f4/167310681.jpg",
-      "items": [
-        {
-          "brand": "wonderwonder",
-          "name": "칸노 벨벳 워싱 숏 팬츠"
-        },
-        {
-          "brand": "wonderwonder",
-          "name": "크페 밍크 퍼 자켓"
-        },
-        {
-          "brand": "wonderwonder",
-          "name": "리엣 브이 레이스 긴팔 티셔츠"
-        }
-      ]
-    },
-    {
-      "id": "8777207",
-      "url": "https://codibook.net/codi/8777207",
-      "title": "코트,데님,니트 코디",
-      "tags": [
-        "니트",
-        "데님",
-        "코트"
-      ],
-      "author": "지맹꽁",
-      "likes": 24,
-      "img": "https://i3.codibook.net/files/1984051142621/d3b488b0d1494b45/136056703.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984051142621/d3b488b0d1494b45/1113257005.jpg",
-      "items": [
-        {
-          "brand": "BEIDELLI",
-          "name": "센터 허리끈 울 숏 코트"
-        },
-        {
-          "brand": "peachmode",
-          "name": "브릿지 로우라이즈 논페이드 생지 골반뽕 세미부츠컷 데님 팬츠 청바지"
-        },
-        {
-          "brand": "JASMINBELL",
-          "name": "누아 울 니트 레이스 나시"
-        }
-      ]
-    },
-    {
-      "id": "8777201",
-      "url": "https://codibook.net/codi/8777201",
-      "title": "패딩,스커트,니트 코디",
-      "tags": [
-        "니트",
-        "스커트",
-        "패딩"
-      ],
-      "author": "지맹꽁",
-      "likes": 14,
-      "img": "https://i3.codibook.net/files/1984051142143/ba6ac6f89258c30a/736752995.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984051142143/ba6ac6f89258c30a/124425497.jpg",
-      "items": [
-        {
-          "brand": "DAILYJOU",
-          "name": "젤로 프릴 롱스커트"
-        },
-        {
-          "brand": "sugar powder",
-          "name": "포레나 딥브이넥 여리핏 울니트 - 5color"
-        },
-        {
-          "brand": "JASMINBELL",
-          "name": "헤일 아일렛 버클 스퀘어 숄더백"
-        }
-      ]
-    },
-    {
-      "id": "8777180",
-      "url": "https://codibook.net/codi/8777180",
-      "title": "팬츠,집업&점퍼,긴팔티 코디",
-      "tags": [
-        "팬츠",
-        "긴팔티",
-        "집업&점퍼"
-      ],
-      "author": "kokomo",
-      "likes": 4,
-      "img": "https://i3.codibook.net/files/1984051121940/0402a9224ecb79/1083140527.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984051121940/0402a9224ecb79/1277012486.jpg",
-      "items": [
-        {
-          "brand": "DAILYJOU",
-          "name": "젠프 플리스 밴딩 트레이닝 조거 팬츠"
-        },
-        {
-          "brand": "DAILYJOU",
-          "name": "제크 컬러 기모 베이직 후드 집업"
-        },
-        {
-          "brand": "DAILYJOU",
-          "name": "소헤즈 레이스 스퀘어넥 긴소매 티셔츠"
-        }
-      ]
-    },
-    {
-      "id": "8777177",
-      "url": "https://codibook.net/codi/8777177",
-      "title": "데님,패딩자켓,긴팔티 코디",
-      "tags": [
-        "데님",
-        "긴팔티",
-        "패딩자켓"
-      ],
-      "author": "kokomo",
-      "likes": 5,
-      "img": "https://i3.codibook.net/files/1984051120221/16238abd8d6ada/1449473877.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984051120221/16238abd8d6ada/572749820.jpg",
-      "items": [
-        {
-          "brand": "DAILYJOU",
-          "name": "프레브 워싱 슬림 스트레이트 데님 팬츠"
-        },
-        {
-          "brand": "DAILYJOU",
-          "name": "페르코 후드 덕다운 경량 패딩"
-        },
-        {
-          "brand": "DAILYJOU",
-          "name": "소헤즈 레이스 스퀘어넥 긴소매 티셔츠"
         }
       ]
     }
