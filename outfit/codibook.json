@@ -1,8 +1,36 @@
 {
-  "updated_at": "2026-12-15T07:04:22+09:00",
+  "updated_at": "2026-12-16T07:08:07+09:00",
   "source": "https://codibook.net/codi",
   "count": 24,
   "posts": [
+    {
+      "id": "8778432",
+      "url": "https://codibook.net/codi/8778432",
+      "title": "청바지,코트,LongSleeve 코디",
+      "tags": [
+        "jeans",
+        "coat",
+        "longsleeve"
+      ],
+      "author": "alex",
+      "likes": 1,
+      "img": "https://i3.codibook.net/files/1984052423375/0ce4024c9440fd4e/1268774572.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984052423375/0ce4024c9440fd4e/748386403.jpg",
+      "items": [
+        {
+          "brand": "DAILYJOU",
+          "name": "루나엘 브러쉬 워싱 로우라이즈 부츠컷 데님 팬츠"
+        },
+        {
+          "brand": "DAILYJOU",
+          "name": "리베르 하이넥 더블 버튼 벨트 숏 코트"
+        },
+        {
+          "brand": "unbutty",
+          "name": "트리너 슬리브 버튼 브이넥 티셔츠"
+        }
+      ]
+    },
     {
       "id": "8778310",
       "url": "https://codibook.net/codi/8778310",
@@ -44,7 +72,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 8,
+      "likes": 9,
       "img": "https://i3.codibook.net/files/1984052225820/f94211f717f1e91a/1595182485.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052225820/f94211f717f1e91a/1488408103.jpg",
       "items": [
@@ -74,7 +102,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 8,
+      "likes": 9,
       "img": "https://i3.codibook.net/files/1984052144723/f8c0d4e7cabb98dc/1486002164.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052144723/f8c0d4e7cabb98dc/63309036.jpg",
       "items": [
@@ -133,7 +161,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 9,
+      "likes": 10,
       "img": "https://i3.codibook.net/files/1984052158721/874124617e187162/917944320.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052158721/874124617e187162/1844004480.jpg",
       "items": [
@@ -191,7 +219,7 @@
         "coat"
       ],
       "author": "alex",
-      "likes": 6,
+      "likes": 7,
       "img": "https://i3.codibook.net/files/1984052017960/71487045b1618021/936999635.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052017960/71487045b1618021/975746588.jpg",
       "items": [
@@ -219,7 +247,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 2,
+      "likes": 3,
       "img": "https://i3.codibook.net/files/1984052017589/b67e58449eb1e164/1488976583.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052017589/b67e58449eb1e164/2059583323.jpg",
       "items": [
@@ -275,7 +303,7 @@
         "longsleeve"
       ],
       "author": "alex",
-      "likes": 6,
+      "likes": 7,
       "img": "https://i3.codibook.net/files/1984051920517/ed3cf008b25552f5/985284002.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051920517/ed3cf008b25552f5/1240895215.jpg",
       "items": [
@@ -359,7 +387,7 @@
         "ブーツ"
       ],
       "author": "H O",
-      "likes": 1,
+      "likes": 3,
       "img": "https://i3.codibook.net/files/1984051858429/68e43303de2ca71f/1245297022.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051858429/68e43303de2ca71f/595028281.jpg",
       "items": [
@@ -387,7 +415,7 @@
         "긴팔티"
       ],
       "author": "kokomo",
-      "likes": 15,
+      "likes": 17,
       "img": "https://i3.codibook.net/files/1984051826151/a9fc678b0fc25c/1999316368.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051826151/a9fc678b0fc25c/1592860400.jpg",
       "items": [
@@ -415,7 +443,7 @@
         "긴팔티"
       ],
       "author": "kokomo",
-      "likes": 11,
+      "likes": 14,
       "img": "https://i3.codibook.net/files/1984051825717/20140db5a1b9c8/940728835.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051825717/20140db5a1b9c8/444201617.jpg",
       "items": [
@@ -443,7 +471,7 @@
         "부츠"
       ],
       "author": "kokomo",
-      "likes": 4,
+      "likes": 6,
       "img": "https://i3.codibook.net/files/1984051824045/cc8cae31914596/789976671.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051824046/cf897630dc9bbe/1299856303.jpg",
       "items": [
@@ -471,7 +499,7 @@
         "Cardigan/vest"
       ],
       "author": "alex",
-      "likes": 9,
+      "likes": 12,
       "img": "https://i3.codibook.net/files/1984051822008/d026e9a62b22b424/1965105493.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051822008/d026e9a62b22b424/1063640340.jpg",
       "items": [
@@ -527,7 +555,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 10,
+      "likes": 12,
       "img": "https://i3.codibook.net/files/1984051816797/574c549e2cb44e32/1664198119.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051816797/574c549e2cb44e32/529916833.jpg",
       "items": [
@@ -555,7 +583,7 @@
         "가디건&베스트"
       ],
       "author": "kokomo",
-      "likes": 30,
+      "likes": 33,
       "img": "https://i3.codibook.net/files/1984052310737/b4243ccb3155d6/1654157348.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052310737/b4243ccb3155d6/1486241135.jpg",
       "items": [
@@ -611,7 +639,7 @@
         "가디건&베스트"
       ],
       "author": "kokomo",
-      "likes": 16,
+      "likes": 18,
       "img": "https://i3.codibook.net/files/1984051726544/8b50d41bad913e/311374269.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051726544/8b50d41bad913e/2021301824.jpg",
       "items": [
@@ -639,7 +667,7 @@
         "가디건&베스트"
       ],
       "author": "kokomo",
-      "likes": 13,
+      "likes": 14,
       "img": "https://i3.codibook.net/files/1984051725912/7b2fa8cd927461/1760960497.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984051725912/7b2fa8cd927461/897563086.jpg",
       "items": [
@@ -654,34 +682,6 @@
         {
           "brand": "wonderwonder",
           "name": "스밍 앙고라 브이넥 가디건"
-        }
-      ]
-    },
-    {
-      "id": "8777775",
-      "url": "https://codibook.net/codi/8777775",
-      "title": "데님,자켓,니트 코디",
-      "tags": [
-        "니트",
-        "데님",
-        "자켓"
-      ],
-      "author": "kokomo",
-      "likes": 6,
-      "img": "https://i3.codibook.net/files/1984051724105/6e8dbaa52e43da/300323266.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984051724105/6e8dbaa52e43da/1507460258.jpg",
-      "items": [
-        {
-          "brand": "modimood",
-          "name": "겨울기획 고능한 부츠컷 팬츠-3color"
-        },
-        {
-          "brand": "DAILYJOU",
-          "name": "미겐 벨벳 스터드 퍼 무스탕 자켓"
-        },
-        {
-          "brand": "JASMINBELL",
-          "name": "쥬피 레이스 브이넥 슬림 니트"
         }
       ]
     }
