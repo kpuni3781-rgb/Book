@@ -1,8 +1,152 @@
 {
-  "updated_at": "2026-12-21T09:23:54+09:00",
+  "updated_at": "2026-12-22T06:09:55+09:00",
   "source": "https://codibook.net/codi",
   "count": 24,
   "posts": [
+    {
+      "id": "8779002",
+      "url": "https://codibook.net/codi/8779002",
+      "title": "肩背包,大衣,配飾,冬天 코디",
+      "tags": [
+        "大衣",
+        "冬天",
+        "肩背包",
+        "配飾"
+      ],
+      "author": "kathy",
+      "likes": 6,
+      "img": "https://i3.codibook.net/files/1984053055438/d9beeba7edd79ded/1318300038.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984053055438/d9beeba7edd79ded/778731467.jpg",
+      "items": [
+        {
+          "brand": "anyonemore",
+          "name": "사딘 하이넥 벨티드 트렌치 숏 코트 (2color)"
+        },
+        {
+          "brand": "modimood",
+          "name": "케이프 반목 잘록핏 니트 - 3color"
+        },
+        {
+          "brand": "J-BLIN",
+          "name": "퍼가 가죽 빈티지 벨트 숄더백"
+        }
+      ]
+    },
+    {
+      "id": "8779001",
+      "url": "https://codibook.net/codi/8779001",
+      "title": "針織衫,大衣,冬天,配飾,冬日,迷你短洋裝 코디",
+      "tags": [
+        "針織衫",
+        "大衣",
+        "冬天",
+        "配飾",
+        "迷你短洋裝",
+        "冬日"
+      ],
+      "author": "kathy",
+      "likes": 8,
+      "img": "https://i3.codibook.net/files/1984053055630/4c0c0c23dce4f478/942776995.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984053055630/4c0c0c23dce4f478/1424073517.jpg",
+      "items": [
+        {
+          "brand": "modimood",
+          "name": "하이넥 무스탕 퍼 패딩 - 3color"
+        },
+        {
+          "brand": "classic blanc",
+          "name": "요아 솔잎 앙고라 가을 겨울 딥브이넥 오프숄더 루즈핏 롱슬리브 니트"
+        },
+        {
+          "brand": "anyonemore",
+          "name": "나투 모직 사이드 절개 미니 스커트 팬츠 (2color)"
+        }
+      ]
+    },
+    {
+      "id": "8778993",
+      "url": "https://codibook.net/codi/8778993",
+      "title": "코트,스커트,니트 코디",
+      "tags": [
+        "니트",
+        "스커트",
+        "코트"
+      ],
+      "author": "지맹꽁",
+      "likes": 4,
+      "img": "https://i3.codibook.net/files/1984053045736/16f0b7abafed9011/172347495.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984053045736/16f0b7abafed9011/893191929.jpg",
+      "items": [
+        {
+          "brand": "JASMINBELL",
+          "name": "제이비 트렌치 더블버튼 코트 자켓 일반 버전 (안감패딩X)"
+        },
+        {
+          "brand": "BEIDELLI",
+          "name": "스톤 맥시 롱 스커트"
+        },
+        {
+          "brand": "sugar powder",
+          "name": "벨라 버튼단추 딥브이넥 루즈핏 레이어드 니트 - 5color"
+        }
+      ]
+    },
+    {
+      "id": "8778991",
+      "url": "https://codibook.net/codi/8778991",
+      "title": "코트,팬츠,니트 코디",
+      "tags": [
+        "니트",
+        "팬츠",
+        "코트"
+      ],
+      "author": "지맹꽁",
+      "likes": 4,
+      "img": "https://i3.codibook.net/files/1984053045261/079b4ef151018188/1847608713.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984053045261/079b4ef151018188/426608672.jpg",
+      "items": [
+        {
+          "brand": "wonderwonder",
+          "name": "에모 하이넥 미디 후드 코트"
+        },
+        {
+          "brand": "BEIDELLI",
+          "name": "멜드 비조 핀턱 슬랙스"
+        },
+        {
+          "brand": "JASMINBELL",
+          "name": "푸림 앙고라 솔잎 퍼 브이넥 오버핏 아방 니트"
+        }
+      ]
+    },
+    {
+      "id": "8778989",
+      "url": "https://codibook.net/codi/8778989",
+      "title": "코트,스커트,니트 코디",
+      "tags": [
+        "니트",
+        "스커트",
+        "코트"
+      ],
+      "author": "지맹꽁",
+      "likes": 4,
+      "img": "https://i3.codibook.net/files/1984053045207/575d151696b5f901/515430638.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984053045207/575d151696b5f901/1925592243.jpg",
+      "items": [
+        {
+          "brand": "MAENIQUE",
+          "name": "콜린스 하이넥 울 더블 숏 코트 (울50)"
+        },
+        {
+          "brand": "BEIDELLI",
+          "name": "스톤 맥시 롱 스커트"
+        },
+        {
+          "brand": "sugar powder",
+          "name": "포레나 딥브이넥 여리핏 울니트 - 5color"
+        }
+      ]
+    },
     {
       "id": "8778714",
       "url": "https://codibook.net/codi/8778714",
@@ -16,7 +160,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 10,
+      "likes": 13,
       "img": "https://i3.codibook.net/files/1984052743492/10f77f8562ad5d49/1667734752.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052743492/10f77f8562ad5d49/1326822681.jpg",
       "items": [
@@ -44,7 +188,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 9,
+      "likes": 10,
       "img": "https://i3.codibook.net/files/1984052744698/72097e49b341ed14/620512256.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052744698/72097e49b341ed14/106184019.jpg",
       "items": [
@@ -100,7 +244,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 4,
+      "likes": 5,
       "img": "https://i3.codibook.net/files/1984052716909/f720b8ca97a4ed0b/1517881564.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052716909/f720b8ca97a4ed0b/1071643509.jpg",
       "items": [
@@ -156,7 +300,7 @@
         "슬리브리스"
       ],
       "author": "alex",
-      "likes": 1,
+      "likes": 2,
       "img": "https://i3.codibook.net/files/1984052716532/286bf0cdc4eb5be9/735641372.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052716532/286bf0cdc4eb5be9/1645830646.jpg",
       "items": [
@@ -184,7 +328,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 5,
+      "likes": 8,
       "img": "https://i3.codibook.net/files/1984052715891/fb6bba840ac11289/1610602832.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052715891/fb6bba840ac11289/590115992.jpg",
       "items": [
@@ -211,7 +355,7 @@
         "肩背包"
       ],
       "author": "kathy",
-      "likes": 8,
+      "likes": 14,
       "img": "https://i3.codibook.net/files/198405278536/29aab63a7bfce886/950250868.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/198405278536/29aab63a7bfce886/645429420.jpg",
       "items": [
@@ -267,7 +411,7 @@
         "肩背包"
       ],
       "author": "kathy",
-      "likes": 7,
+      "likes": 8,
       "img": "https://i3.codibook.net/files/198405277842/4e680f1651dd3f2f/1352156902.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/198405277842/4e680f1651dd3f2f/1612034859.jpg",
       "items": [
@@ -295,7 +439,7 @@
         "슬리브리스"
       ],
       "author": "kokomo",
-      "likes": 1,
+      "likes": 2,
       "img": "https://i3.codibook.net/files/1984052652096/af074315ed49af/72209449.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052652096/af074315ed49af/669076021.jpg",
       "items": [
@@ -323,7 +467,7 @@
         "긴팔티"
       ],
       "author": "kokomo",
-      "likes": 12,
+      "likes": 20,
       "img": "https://i3.codibook.net/files/1984052651475/c3bfb1bf06e68f/791032323.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052651475/c3bfb1bf06e68f/465175703.jpg",
       "items": [
@@ -351,7 +495,7 @@
         "긴팔티"
       ],
       "author": "kokomo",
-      "likes": 8,
+      "likes": 9,
       "img": "https://i3.codibook.net/files/1984052649120/b9ce450f000d71/1554398710.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052649120/b9ce450f000d71/1008364820.jpg",
       "items": [
@@ -385,7 +529,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 9,
+      "likes": 10,
       "img": "https://i3.codibook.net/files/1984052656688/4392d8c299ff46b0/1802300883.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052656688/4392d8c299ff46b0/1318766528.jpg",
       "items": [
@@ -416,7 +560,7 @@
         "配飾"
       ],
       "author": "kathy",
-      "likes": 6,
+      "likes": 7,
       "img": "https://i3.codibook.net/files/1984052718704/ddee45f87cc992d3/1785260635.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052718704/ddee45f87cc992d3/739771805.jpg",
       "items": [
@@ -476,7 +620,7 @@
         "迷你短洋裝"
       ],
       "author": "kathy",
-      "likes": 10,
+      "likes": 11,
       "img": "https://i3.codibook.net/files/1984052646237/f24700c62852e566/561609794.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052646237/f24700c62852e566/1895515388.jpg",
       "items": [
@@ -504,7 +648,7 @@
         "코트"
       ],
       "author": "지맹꽁",
-      "likes": 6,
+      "likes": 9,
       "img": "https://i3.codibook.net/files/1984052621999/c386d0c27cc6fbde/719511584.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052621999/c386d0c27cc6fbde/705712342.jpg",
       "items": [
@@ -532,7 +676,7 @@
         "longsleeve"
       ],
       "author": "alex",
-      "likes": 4,
+      "likes": 5,
       "img": "https://i3.codibook.net/files/1984052423375/0ce4024c9440fd4e/1268774572.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052423375/0ce4024c9440fd4e/748386403.jpg",
       "items": [
@@ -547,151 +691,6 @@
         {
           "brand": "unbutty",
           "name": "트리너 슬리브 버튼 브이넥 티셔츠"
-        }
-      ]
-    },
-    {
-      "id": "8778431",
-      "url": "https://codibook.net/codi/8778431",
-      "title": "코트,니트,skirt 코디",
-      "tags": [
-        "skirt",
-        "coat",
-        "Knitwears"
-      ],
-      "author": "alex",
-      "likes": 2,
-      "img": "https://i3.codibook.net/files/1984052423044/d38a312f281cb02e/2047260944.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984052423044/d38a312f281cb02e/1194239483.jpg",
-      "items": [
-        {
-          "brand": "classic blanc",
-          "name": "리옹 더블버튼 벨트 겨울 하이넥 빅카라 숏코트"
-        },
-        {
-          "brand": "classic blanc",
-          "name": "코코리 레이스 끈 가을 겨울 루즈핏 오프숄더 긴팔 니트"
-        },
-        {
-          "brand": "anyonemore",
-          "name": "모론 로우 모직 플리츠 스커트 (3color)"
-        }
-      ]
-    },
-    {
-      "id": "8778424",
-      "url": "https://codibook.net/codi/8778424",
-      "title": "코트,청바지,LongSleeve 코디",
-      "tags": [
-        "jeans",
-        "coat",
-        "longsleeve"
-      ],
-      "author": "alex",
-      "likes": 2,
-      "img": "https://i3.codibook.net/files/1984052416277/8188f153e3876c93/955434731.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984052416277/8188f153e3876c93/85914305.jpg",
-      "items": [
-        {
-          "brand": "unbutty",
-          "name": "벤 누빔 벨트 하프 코트"
-        },
-        {
-          "brand": "peachmode",
-          "name": "페루디 로우라이즈 빈티지 워싱 세미 부츠컷 데님 팬츠 청바지"
-        },
-        {
-          "brand": "binary01",
-          "name": "콜인 나폴레옹 하이넥 티셔츠"
-        }
-      ]
-    },
-    {
-      "id": "8778310",
-      "url": "https://codibook.net/codi/8778310",
-      "title": "민소매,코트,ShortPants 코디",
-      "tags": [
-        "shortpants",
-        "coat",
-        "sleeveless"
-      ],
-      "author": "alex",
-      "likes": 7,
-      "img": "https://i3.codibook.net/files/1984052318515/ecf502f1f768d710/2139315313.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984052318515/ecf502f1f768d710/810692529.jpg",
-      "items": [
-        {
-          "brand": "modimood",
-          "name": "기모 로쉐 레이스 레이어드 나시 - 5color"
-        },
-        {
-          "brand": "modimood",
-          "name": "MOMU 라인 퍼 무스탕 코트 -2color"
-        },
-        {
-          "brand": "JASMINBELL",
-          "name": "제핏 기모 하이웨스트 스판 반바지"
-        }
-      ]
-    },
-    {
-      "id": "8778146",
-      "url": "https://codibook.net/codi/8778146",
-      "title": "肩背包,冬日,迷你短洋裝,配飾,項鍊,套裝 코디",
-      "tags": [
-        "套裝",
-        "肩背包",
-        "配飾",
-        "迷你短洋裝",
-        "項鍊",
-        "冬日"
-      ],
-      "author": "kathy",
-      "likes": 10,
-      "img": "https://i3.codibook.net/files/1984052225820/f94211f717f1e91a/1595182485.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984052225820/f94211f717f1e91a/1488408103.jpg",
-      "items": [
-        {
-          "brand": "DAILYJOU",
-          "name": "아일렌 기모 롱 슬림 브이넥 긴소매 티셔츠"
-        },
-        {
-          "brand": "Dayroze",
-          "name": "포니 앙고라 퍼 가디건 (3color)"
-        },
-        {
-          "brand": "JASMINBELL",
-          "name": "푸키 코듀로이 단추 마도로스"
-        }
-      ]
-    },
-    {
-      "id": "8778145",
-      "url": "https://codibook.net/codi/8778145",
-      "title": "肩背包,拉鍊外套,套裝,配飾,冬日 코디",
-      "tags": [
-        "套裝",
-        "肩背包",
-        "配飾",
-        "拉鍊外套",
-        "冬日"
-      ],
-      "author": "kathy",
-      "likes": 12,
-      "img": "https://i3.codibook.net/files/1984052144723/f8c0d4e7cabb98dc/1486002164.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984052144723/f8c0d4e7cabb98dc/63309036.jpg",
-      "items": [
-        {
-          "brand": "JASMINBELL",
-          "name": "기모안감 릴프 기모 슬림 부츠컷 롱 트레이닝 팬츠"
-        },
-        {
-          "brand": "JASMINBELL",
-          "name": "브튼 리버시블 후드 패딩"
-        },
-        {
-          "brand": "MUCENT",
-          "name": "VINTAGE WASHING APPLIQUE BALL CAP (14COLOR) 빈티지 워싱 아플리케 볼캡 (14컬러)"
         }
       ]
     }
