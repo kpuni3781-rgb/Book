@@ -1,8 +1,122 @@
 {
-  "updated_at": "2026-12-24T06:07:13+09:00",
+  "updated_at": "2026-12-25T06:05:58+09:00",
   "source": "https://codibook.net/codi",
   "count": 24,
   "posts": [
+    {
+      "id": "8779262",
+      "url": "https://codibook.net/codi/8779262",
+      "title": "長袖上衣,配飾,針織衫,冬日 코디",
+      "tags": [
+        "針織衫",
+        "長袖上衣",
+        "配飾",
+        "冬日"
+      ],
+      "author": "kathy",
+      "likes": 6,
+      "img": "https://i3.codibook.net/files/1984060246736/3e5d422394b33d94/1459140143.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984060246736/3e5d422394b33d94/1031622864.jpg",
+      "items": [
+        {
+          "brand": "modimood",
+          "name": "기획 융기모인생 와이드 겨울 데님 팬츠 - 6color"
+        },
+        {
+          "brand": "sugar powder",
+          "name": "라잇 투버튼 A라인 미디스커트 - 3color"
+        },
+        {
+          "brand": "binary01",
+          "name": "컨페티 알파카 버튼 레글런 니트"
+        }
+      ]
+    },
+    {
+      "id": "8779261",
+      "url": "https://codibook.net/codi/8779261",
+      "title": "冬日,大衣,項鍊,配飾 코디",
+      "tags": [
+        "大衣",
+        "配飾",
+        "項鍊",
+        "冬日"
+      ],
+      "author": "kathy",
+      "likes": 6,
+      "img": "https://i3.codibook.net/files/1984060245201/a9e903416ca9b1cb/1723641264.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984060245201/a9e903416ca9b1cb/339930555.jpg",
+      "items": [
+        {
+          "brand": "Dayroze",
+          "name": "칸나 잔꽃 레이스 나시 (3color)"
+        },
+        {
+          "brand": "modimood",
+          "name": "데이즈 세미 헤어 크롭 퍼 가디건-2color"
+        },
+        {
+          "brand": "dangosister",
+          "name": "제리자가드미디SK(5c)"
+        }
+      ]
+    },
+    {
+      "id": "8779229",
+      "url": "https://codibook.net/codi/8779229",
+      "title": "코트,스커트,loafers 코디",
+      "tags": [
+        "skirt",
+        "coat",
+        "loafers"
+      ],
+      "author": "alex",
+      "likes": 1,
+      "img": "https://i3.codibook.net/files/1984060217927/c0c5ed60558511e7/1731356139.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984060217928/c3c2b65fa0dc3978/1843075349.jpg",
+      "items": [
+        {
+          "brand": "unbutty",
+          "name": "벤 누빔 벨트 하프 코트"
+        },
+        {
+          "brand": "BEIDELLI",
+          "name": "루스 A라인 앵글 플리츠 스커트"
+        },
+        {
+          "brand": "from beginning",
+          "name": "몬트 클래식페니로퍼"
+        }
+      ]
+    },
+    {
+      "id": "8779227",
+      "url": "https://codibook.net/codi/8779227",
+      "title": "코트,스커트,knitwears 코디",
+      "tags": [
+        "skirt",
+        "coat",
+        "Knitwears"
+      ],
+      "author": "alex",
+      "likes": 1,
+      "img": "https://i3.codibook.net/files/1984060217792/07aa5ebd02c9bc96/1500512479.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984060217792/07aa5ebd02c9bc96/1790739873.jpg",
+      "items": [
+        {
+          "brand": "sugar powder",
+          "name": "포에 하이넥 퍼자켓 무스탕 하프코트 - 4color"
+        },
+        {
+          "brand": "dangosister",
+          "name": "제리자가드미디SK(5c)"
+        },
+        {
+          "brand": "classic blanc",
+          "name": "요아 솔잎 앙고라 가을 겨울 딥브이넥 오프숄더 루즈핏 롱슬리브 니트"
+        }
+      ]
+    },
     {
       "id": "8779143",
       "url": "https://codibook.net/codi/8779143",
@@ -13,7 +127,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 0,
+      "likes": 2,
       "img": "https://i3.codibook.net/files/1984060124390/0fe49baa2ec715ec/1980725743.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984060124390/0fe49baa2ec715ec/1166290997.jpg",
       "items": [
@@ -69,7 +183,7 @@
         "sleeveless"
       ],
       "author": "alex",
-      "likes": 1,
+      "likes": 2,
       "img": "https://i3.codibook.net/files/1984060116110/701f4fdc2a9cbff8/2136213813.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984060116110/701f4fdc2a9cbff8/146420029.jpg",
       "items": [
@@ -216,7 +330,7 @@
         "코트"
       ],
       "author": "지맹꽁",
-      "likes": 5,
+      "likes": 6,
       "img": "https://i3.codibook.net/files/1984053045736/16f0b7abafed9011/172347495.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984053045736/16f0b7abafed9011/893191929.jpg",
       "items": [
@@ -244,7 +358,7 @@
         "코트"
       ],
       "author": "지맹꽁",
-      "likes": 4,
+      "likes": 5,
       "img": "https://i3.codibook.net/files/1984053045261/079b4ef151018188/1847608713.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984053045261/079b4ef151018188/426608672.jpg",
       "items": [
@@ -303,7 +417,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 18,
+      "likes": 19,
       "img": "https://i3.codibook.net/files/1984052743492/10f77f8562ad5d49/1667734752.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052743492/10f77f8562ad5d49/1326822681.jpg",
       "items": [
@@ -331,7 +445,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 11,
+      "likes": 12,
       "img": "https://i3.codibook.net/files/1984052744698/72097e49b341ed14/620512256.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052744698/72097e49b341ed14/106184019.jpg",
       "items": [
@@ -415,7 +529,7 @@
         "longsleeve"
       ],
       "author": "alex",
-      "likes": 4,
+      "likes": 5,
       "img": "https://i3.codibook.net/files/1984052716768/2b1b782b84dfa655/1895488147.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052716768/2b1b782b84dfa655/412004896.jpg",
       "items": [
@@ -498,7 +612,7 @@
         "肩背包"
       ],
       "author": "kathy",
-      "likes": 15,
+      "likes": 18,
       "img": "https://i3.codibook.net/files/198405278536/29aab63a7bfce886/950250868.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/198405278536/29aab63a7bfce886/645429420.jpg",
       "items": [
@@ -525,7 +639,7 @@
         "拉鍊外套"
       ],
       "author": "kathy",
-      "likes": 10,
+      "likes": 12,
       "img": "https://i3.codibook.net/files/198405278091/7be9c16bda3997f4/2093226877.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/198405278091/7be9c16bda3997f4/707400444.jpg",
       "items": [
@@ -554,7 +668,7 @@
         "肩背包"
       ],
       "author": "kathy",
-      "likes": 11,
+      "likes": 13,
       "img": "https://i3.codibook.net/files/198405277842/4e680f1651dd3f2f/1352156902.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/198405277842/4e680f1651dd3f2f/1612034859.jpg",
       "items": [
@@ -569,124 +683,6 @@
         {
           "brand": "peachmode",
           "name": "오르덴 와펜 골지 오프넥 루즈핏 긴팔 여리 니트"
-        }
-      ]
-    },
-    {
-      "id": "8778638",
-      "url": "https://codibook.net/codi/8778638",
-      "title": "슬리브리스,반바지,니트 코디",
-      "tags": [
-        "니트",
-        "반바지",
-        "슬리브리스"
-      ],
-      "author": "kokomo",
-      "likes": 4,
-      "img": "https://i3.codibook.net/files/1984052652096/af074315ed49af/72209449.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984052652096/af074315ed49af/669076021.jpg",
-      "items": [
-        {
-          "brand": "modimood",
-          "name": "기모 로쉐 레이스 레이어드 나시 - 5color"
-        },
-        {
-          "brand": "modimood",
-          "name": "뽀글이 숏 하이 팬츠 -2color"
-        },
-        {
-          "brand": "modimood",
-          "name": "루씨 데일리 딥브이 오버 후드 니트-5color"
-        }
-      ]
-    },
-    {
-      "id": "8778637",
-      "url": "https://codibook.net/codi/8778637",
-      "title": "코트,데님,긴팔티 코디",
-      "tags": [
-        "데님",
-        "코트",
-        "긴팔티"
-      ],
-      "author": "kokomo",
-      "likes": 27,
-      "img": "https://i3.codibook.net/files/1984052651475/c3bfb1bf06e68f/791032323.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984052651475/c3bfb1bf06e68f/465175703.jpg",
-      "items": [
-        {
-          "brand": "modimood",
-          "name": "먼드 하이넥 더블버튼 하프 모직 코트 - 5color"
-        },
-        {
-          "brand": "modimood",
-          "name": "겨울기획 고능한 부츠컷 팬츠-3color"
-        },
-        {
-          "brand": "classic blanc",
-          "name": "피코 랩 셔링 겨울 기모 브이넥 레이스 긴팔 티셔츠"
-        }
-      ]
-    },
-    {
-      "id": "8778635",
-      "url": "https://codibook.net/codi/8778635",
-      "title": "팬츠,긴팔티,자켓 코디",
-      "tags": [
-        "팬츠",
-        "자켓",
-        "긴팔티"
-      ],
-      "author": "kokomo",
-      "likes": 12,
-      "img": "https://i3.codibook.net/files/1984052649120/b9ce450f000d71/1554398710.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984052649120/b9ce450f000d71/1008364820.jpg",
-      "items": [
-        {
-          "brand": "modimood",
-          "name": "프리미엄 세미 부츠컷 팬츠 - 4color"
-        },
-        {
-          "brand": "wonderwonder",
-          "name": "레댜 레이스 브이넥 긴팔 티셔츠"
-        },
-        {
-          "brand": "wonderwonder",
-          "name": "크페 밍크 퍼 자켓"
-        }
-      ]
-    },
-    {
-      "id": "8778629",
-      "url": "https://codibook.net/codi/8778629",
-      "title": "大衣,長袖上衣,針織衫,迷你短洋裝,套裝,配飾,項鍊,冬日,冬天 코디",
-      "tags": [
-        "針織衫",
-        "大衣",
-        "套裝",
-        "冬天",
-        "長袖上衣",
-        "配飾",
-        "迷你短洋裝",
-        "項鍊",
-        "冬日"
-      ],
-      "author": "kathy",
-      "likes": 12,
-      "img": "https://i3.codibook.net/files/1984052656688/4392d8c299ff46b0/1802300883.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984052656688/4392d8c299ff46b0/1318766528.jpg",
-      "items": [
-        {
-          "brand": "sugar powder",
-          "name": "세이든 레이스 레이어드 딥브이 드레이프 랩 기모 긴팔티셔츠 니트 - 4color"
-        },
-        {
-          "brand": "unbutty",
-          "name": "벤 누빔 벨트 하프 코트"
-        },
-        {
-          "brand": "highclassic",
-          "name": "엘리브 하이웨스트 벨트세트 겨울치마 골덴 코듀로이 치마바지 플리츠 미니 스커트"
         }
       ]
     }
