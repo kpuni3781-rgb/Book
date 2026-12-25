@@ -1,8 +1,36 @@
 {
-  "updated_at": "2026-12-25T06:05:58+09:00",
+  "updated_at": "2026-12-26T06:10:15+09:00",
   "source": "https://codibook.net/codi",
   "count": 24,
   "posts": [
+    {
+      "id": "8779281",
+      "url": "https://codibook.net/codi/8779281",
+      "title": "冬日,肩背包,拉鍊外套 코디",
+      "tags": [
+        "肩背包",
+        "拉鍊外套",
+        "冬日"
+      ],
+      "author": "kathy",
+      "likes": 6,
+      "img": "https://i3.codibook.net/files/1984060310244/e0c74f5918f64a31/106412885.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984060310244/e0c74f5918f64a31/358518126.jpg",
+      "items": [
+        {
+          "brand": "anyonemore",
+          "name": "이로 하이넥 스트링 후드 숏패딩 (5color)"
+        },
+        {
+          "brand": "binary01",
+          "name": "코텔 스트라이프 비니"
+        },
+        {
+          "brand": "anyonemore",
+          "name": "핀보 레터링 폴딩 와이드 밴딩 트레이닝 팬츠 (2color)"
+        }
+      ]
+    },
     {
       "id": "8779262",
       "url": "https://codibook.net/codi/8779262",
@@ -14,7 +42,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 6,
+      "likes": 7,
       "img": "https://i3.codibook.net/files/1984060246736/3e5d422394b33d94/1459140143.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984060246736/3e5d422394b33d94/1031622864.jpg",
       "items": [
@@ -35,17 +63,18 @@
     {
       "id": "8779261",
       "url": "https://codibook.net/codi/8779261",
-      "title": "冬日,大衣,項鍊,配飾 코디",
+      "title": "冬日,大衣,項鍊,配飾,肩背包 코디",
       "tags": [
         "大衣",
+        "肩背包",
         "配飾",
         "項鍊",
         "冬日"
       ],
       "author": "kathy",
-      "likes": 6,
-      "img": "https://i3.codibook.net/files/1984060245201/a9e903416ca9b1cb/1723641264.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984060245201/a9e903416ca9b1cb/339930555.jpg",
+      "likes": 8,
+      "img": "https://i3.codibook.net/files/198406039034/71c330989d071824/288811380.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/198406039035/74bff897e75d40b5/1983538449.jpg",
       "items": [
         {
           "brand": "Dayroze",
@@ -71,7 +100,7 @@
         "loafers"
       ],
       "author": "alex",
-      "likes": 1,
+      "likes": 2,
       "img": "https://i3.codibook.net/files/1984060217927/c0c5ed60558511e7/1731356139.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984060217928/c3c2b65fa0dc3978/1843075349.jpg",
       "items": [
@@ -127,7 +156,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 2,
+      "likes": 5,
       "img": "https://i3.codibook.net/files/1984060124390/0fe49baa2ec715ec/1980725743.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984060124390/0fe49baa2ec715ec/1166290997.jpg",
       "items": [
@@ -183,7 +212,7 @@
         "sleeveless"
       ],
       "author": "alex",
-      "likes": 2,
+      "likes": 3,
       "img": "https://i3.codibook.net/files/1984060116110/701f4fdc2a9cbff8/2136213813.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984060116110/701f4fdc2a9cbff8/146420029.jpg",
       "items": [
@@ -211,7 +240,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 8,
+      "likes": 9,
       "img": "https://i3.codibook.net/files/1984053155540/48778bc482bbf251/1390183722.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984053155540/48778bc482bbf251/991772244.jpg",
       "items": [
@@ -242,7 +271,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 8,
+      "likes": 10,
       "img": "https://i3.codibook.net/files/1984053158109/0d674be1df14e1a7/129289012.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984053158109/0d674be1df14e1a7/237227891.jpg",
       "items": [
@@ -473,7 +502,7 @@
         "acc"
       ],
       "author": "alex",
-      "likes": 6,
+      "likes": 7,
       "img": "https://i3.codibook.net/files/1984052717044/b03b486dea60425d/1376951108.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052717045/b338106d35b76bed/1046596627.jpg",
       "items": [
@@ -501,7 +530,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 5,
+      "likes": 6,
       "img": "https://i3.codibook.net/files/1984052716909/f720b8ca97a4ed0b/1517881564.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052716909/f720b8ca97a4ed0b/1071643509.jpg",
       "items": [
@@ -557,7 +586,7 @@
         "슬리브리스"
       ],
       "author": "alex",
-      "likes": 2,
+      "likes": 3,
       "img": "https://i3.codibook.net/files/1984052716532/286bf0cdc4eb5be9/735641372.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984052716532/286bf0cdc4eb5be9/1645830646.jpg",
       "items": [
@@ -654,35 +683,6 @@
         {
           "brand": "JASMINBELL",
           "name": "버칸 빈티지 레더 숄더백"
-        }
-      ]
-    },
-    {
-      "id": "8778660",
-      "url": "https://codibook.net/codi/8778660",
-      "title": "大衣,套裝,肩背包,針織衫 코디",
-      "tags": [
-        "針織衫",
-        "大衣",
-        "套裝",
-        "肩背包"
-      ],
-      "author": "kathy",
-      "likes": 13,
-      "img": "https://i3.codibook.net/files/198405277842/4e680f1651dd3f2f/1352156902.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/198405277842/4e680f1651dd3f2f/1612034859.jpg",
-      "items": [
-        {
-          "brand": "sugar powder",
-          "name": "베릴리 하이넥 퍼자켓 무스탕 코트 - 3color"
-        },
-        {
-          "brand": "wonderwonder",
-          "name": "파로 후로킹 맥시 스커트"
-        },
-        {
-          "brand": "peachmode",
-          "name": "오르덴 와펜 골지 오프넥 루즈핏 긴팔 여리 니트"
         }
       ]
     }
