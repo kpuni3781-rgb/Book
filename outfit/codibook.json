@@ -1,8 +1,36 @@
 {
-  "updated_at": "2026-12-31T06:08:16+09:00",
+  "updated_at": "2027-01-01T06:03:21+09:00",
   "source": "https://codibook.net/codi",
   "count": 24,
   "posts": [
+    {
+      "id": "8779647",
+      "url": "https://codibook.net/codi/8779647",
+      "title": "자켓,니트,부츠 코디",
+      "tags": [
+        "니트",
+        "자켓",
+        "부츠"
+      ],
+      "author": "지맹꽁",
+      "likes": 4,
+      "img": "https://i3.codibook.net/files/1984060959338/ed8e1411b174faf9/1153291281.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984060959338/ed8e1411b174faf9/1013081490.jpg",
+      "items": [
+        {
+          "brand": "wonderwonder",
+          "name": "유빌 버튼 카라 포켓 블레이저 자켓"
+        },
+        {
+          "brand": "BEIDELLI",
+          "name": "프리미엄 데일리 핀턱 슬랙스"
+        },
+        {
+          "brand": "ondeed",
+          "name": "루에 스트랩 원숄더 니트"
+        }
+      ]
+    },
     {
       "id": "8779608",
       "url": "https://codibook.net/codi/8779608",
@@ -34,6 +62,34 @@
       ]
     },
     {
+      "id": "8779546",
+      "url": "https://codibook.net/codi/8779546",
+      "title": "자켓,청바지,LongSleeve 코디",
+      "tags": [
+        "jeans",
+        "jacket",
+        "longsleeve"
+      ],
+      "author": "alex",
+      "likes": 2,
+      "img": "https://i3.codibook.net/files/1984060715913/b9d27cb4f9dde6f4/1688433617.jpg?class=medium",
+      "img_full": "https://i3.codibook.net/files/1984060715913/b9d27cb4f9dde6f4/1909836700.jpg",
+      "items": [
+        {
+          "brand": "classic blanc",
+          "name": "오타루 스웨이드 안감 겨울 더블버튼 무스탕 퍼 자켓"
+        },
+        {
+          "brand": "modimood",
+          "name": "기획 융기모인생 와이드 겨울 데님 팬츠 - 6color"
+        },
+        {
+          "brand": "from beginning",
+          "name": "레이스 언발 오프숄더 기모 티셔츠"
+        }
+      ]
+    },
+    {
       "id": "8779524",
       "url": "https://codibook.net/codi/8779524",
       "title": "針織衫,長袖上衣,冬日,冬天,配飾,肩背包,項鍊,大衣 코디",
@@ -48,7 +104,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 11,
+      "likes": 13,
       "img": "https://i3.codibook.net/files/1984060653120/365f8291bddbd790/201948603.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984060653120/365f8291bddbd790/514281329.jpg",
       "items": [
@@ -219,7 +275,7 @@
         "冬日"
       ],
       "author": "kathy",
-      "likes": 13,
+      "likes": 14,
       "img": "https://i3.codibook.net/files/1984060310244/e0c74f5918f64a31/106412885.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984060310244/e0c74f5918f64a31/358518126.jpg",
       "items": [
@@ -306,7 +362,7 @@
         "loafers"
       ],
       "author": "alex",
-      "likes": 8,
+      "likes": 11,
       "img": "https://i3.codibook.net/files/1984060217927/c0c5ed60558511e7/1731356139.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984060217928/c3c2b65fa0dc3978/1843075349.jpg",
       "items": [
@@ -334,7 +390,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 8,
+      "likes": 9,
       "img": "https://i3.codibook.net/files/1984060217792/07aa5ebd02c9bc96/1500512479.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984060217792/07aa5ebd02c9bc96/1790739873.jpg",
       "items": [
@@ -362,7 +418,7 @@
         "Knitwears"
       ],
       "author": "alex",
-      "likes": 15,
+      "likes": 18,
       "img": "https://i3.codibook.net/files/1984060124390/0fe49baa2ec715ec/1980725743.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/1984060124390/0fe49baa2ec715ec/1166290997.jpg",
       "items": [
@@ -506,7 +562,7 @@
         "配飾"
       ],
       "author": "kathy",
-      "likes": 10,
+      "likes": 11,
       "img": "https://i3.codibook.net/files/198405317059/d9054abbafec616e/574797198.jpg?class=medium",
       "img_full": "https://i3.codibook.net/files/198405317059/d9054abbafec616e/1106253691.jpg",
       "items": [
@@ -636,65 +692,6 @@
         {
           "brand": "sugar powder",
           "name": "포레나 딥브이넥 여리핏 울니트 - 5color"
-        }
-      ]
-    },
-    {
-      "id": "8778714",
-      "url": "https://codibook.net/codi/8778714",
-      "title": "套裝,襪子,配飾,肩背包,冬日,針織衫 코디",
-      "tags": [
-        "針織衫",
-        "套裝",
-        "肩背包",
-        "襪子",
-        "配飾",
-        "冬日"
-      ],
-      "author": "kathy",
-      "likes": 26,
-      "img": "https://i3.codibook.net/files/1984052743492/10f77f8562ad5d49/1667734752.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984052743492/10f77f8562ad5d49/1326822681.jpg",
-      "items": [
-        {
-          "brand": "cocoblanc",
-          "name": "슬림 착시 스타킹(기본,기모)"
-        },
-        {
-          "brand": "JASMINBELL",
-          "name": "헤뮤 롱헤어 퍼 머플러 니트"
-        },
-        {
-          "brand": "Dayroze",
-          "name": "리파인 버튼 모직 숏팬츠 반바지 (2color)"
-        }
-      ]
-    },
-    {
-      "id": "8778713",
-      "url": "https://codibook.net/codi/8778713",
-      "title": "冬日,配飾,肩背包 코디",
-      "tags": [
-        "肩背包",
-        "配飾",
-        "冬日"
-      ],
-      "author": "kathy",
-      "likes": 13,
-      "img": "https://i3.codibook.net/files/1984052744698/72097e49b341ed14/620512256.jpg?class=medium",
-      "img_full": "https://i3.codibook.net/files/1984052744698/72097e49b341ed14/106184019.jpg",
-      "items": [
-        {
-          "brand": "highclassic",
-          "name": "소엘렌 레이스 나시 레이어드 드레이프 오프숄더 기모안감 슬림핏 데이트 연말룩 크리스마스 겨울 긴팔 티셔츠"
-        },
-        {
-          "brand": "Dayroze",
-          "name": "노블 클래식 더블버튼 롱 코트 (2color)"
-        },
-        {
-          "brand": "CWITHC",
-          "name": "에글렌skirt (벨벳미디스커트,동양미,자개스커트,플라워미디sk,퍼플코어)"
         }
       ]
     }
